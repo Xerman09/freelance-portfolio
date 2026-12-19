@@ -1,0 +1,3236 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Black and gold palette: true black with a gold accent (light mode is a warm
+  ivory). The slate/zinc scales are remapped onto theme-aware neutral
+  tones so every page picks up the look without per-page overrides.
+*/
+@theme inline {
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plex-mono), ui-monospace, monospace;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--rule);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-muted: var(--tone-500);
+  --color-accent: var(--accent);
+  --color-accent-web: var(--foreground);
+  --color-accent-sys: var(--foreground);
+  --color-accent-mob: var(--foreground);
+
+  --color-slate-200: var(--tone-200);
+  --color-slate-300: var(--tone-300);
+  --color-slate-400: var(--tone-400);
+  --color-slate-500: var(--tone-500);
+  --color-slate-600: var(--tone-600);
+  --color-slate-700: var(--tone-700);
+  --color-zinc-300: var(--tone-300);
+  --color-zinc-400: var(--tone-400);
+  --color-zinc-500: var(--tone-500);
+  --color-zinc-600: var(--tone-600);
+  --color-zinc-700: var(--rule-strong);
+  --color-zinc-800: var(--rule);
+  --color-zinc-900: var(--surface);
+  --color-zinc-950: var(--background);
+}
+
+:root,
+.dark {
+  --background: #000000;
+  --foreground: #f5f0e4;
+  --surface: #131209;
+  --surface-hover: #181818;
+  --rule: #2a2518;
+  --rule-strong: #4a4128;
+  --accent: #d4af37;
+  --portrait-bg: #000000;
+  --exhibit-mat: #15130c;
+  --exhibit-light: rgb(245 225 170 / 0.13);
+  --exhibit-shadow: rgb(0 0 0 / 0.75);
+  --bar-past: #8f8877;
+  --tone-200: #e8e2d3;
+  --tone-300: #d2cbba;
+  --tone-400: #aca594;
+  --tone-500: #8f8877;
+  --tone-600: #7a7363;
+  --tone-700: #4f4a3d;
+  /* Lets native controls, such as a select's option list and scrollbars, match the theme */
+  color-scheme: dark;
+}
+
+.light {
+  color-scheme: light;
+  --background: #faf7f0;
+  --foreground: #14110a;
+  --surface: #f1ecdf;
+  --surface-hover: #e9e2d1;
+  --rule: #dfd7c3;
+  --rule-strong: #bdb297;
+  --accent: #8a6a12;
+  --portrait-bg: #e9e2d1;
+  --exhibit-mat: #ffffff;
+  --exhibit-light: rgb(255 255 255 / 0.9);
+  --exhibit-shadow: rgb(70 55 20 / 0.28);
+  --bar-past: #a8a08c;
+  --tone-200: #221d12;
+  --tone-300: #332d1f;
+  --tone-400: #4f483a;
+  --tone-500: #655d4c;
+  --tone-600: #70685a;
+  --tone-700: #b3aa95;
+}
+
+/* A select's open list is drawn by the browser, so give its options the theme's own colors */
+select option {
+  background-color: var(--surface);
+  color: var(--foreground);
+}
+select option:checked {
+  background-color: var(--rule-strong);
+  color: var(--foreground);
+}
+
+/* Mono headings need tighter spacing than body text */
+.font-display {
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+/* Hero portrait: warm accent glow under the frame, rim light washed over the photo */
+.portrait {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent),
+    0 40px 90px -45px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.portrait-rim {
+  background:
+    radial-gradient(ellipse 75% 55% at 78% 8%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 10% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
+  mix-blend-mode: screen;
+}
+/* Screen blending vanishes on a light backdrop, so the light theme tints instead */
+.light .portrait-rim {
+  mix-blend-mode: multiply;
+}
+/* Light theme needs no dark fade: the caption moves in far enough to sit on the jacket */
+.light .portrait-fade {
+  display: none;
+}
+.light .portrait figcaption {
+  left: 15%;
+}
+/* Small L-shaped marks at the frame corners, like a camera viewfinder */
+.corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--accent);
+  pointer-events: none;
+}
+
+/* Light sweep across the portrait after it appears, and again on hover (see replaySweep) */
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--accent) 22%, transparent) 50%, transparent 65%);
+  mix-blend-mode: screen;
+  transform: translateX(-110%);
+  animation: sweep 1.6s 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes sweep {
+  to {
+    transform: translateX(110%);
+  }
+}
+/* Rim light breathes very slowly */
+.portrait-rim {
+  animation: breathe 7s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Corner marks settle in from slightly outside the frame */
+.corner {
+  animation: corner-in 0.7s 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes corner-in {
+  from {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+/* Scroll reveal (see RevealObserver); --i staggers siblings */
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.reveal-ready .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* Experience rail draws downward once its company is revealed */
+.reveal-ready .rail {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
+}
+.reveal-ready .is-visible .rail {
+  transform: none;
+}
+
+/* Page fade on navigation (app/template.tsx) */
+.page-enter {
+  animation: page-in 0.45s ease-out both;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Navbar links: accent underline grows from the left */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Hero entrance: short rise, staggered with inline animation-delay */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Navbar logo: outline traces itself, then the fill comes in (runs once on load) */
+.logo-trace path {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-opacity: 0;
+  animation: logo-trace 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes logo-trace {
+  0% {
+    stroke-dashoffset: 1;
+    stroke-opacity: 1;
+    fill-opacity: 0;
+  }
+  65% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 1;
+    fill-opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 0;
+    fill-opacity: 1;
+  }
+}
+
+/* Gold reading progress along the bottom of the navbar */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes scroll-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Hero name: each word slides up from behind a mask */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0 0.05em 0.14em 0;
+  margin: 0 -0.05em -0.14em 0;
+}
+.word-in {
+  display: inline-block;
+  animation: word-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes word-in {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+/* Hero photo settles from a slight zoom */
+.portrait-img {
+  animation: settle 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes settle {
+  from {
+    transform: scale(1.14);
+  }
+}
+
+/* Light sweep across a button on hover */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+  transform: translateX(-110%);
+}
+.sheen:hover::after {
+  transform: translateX(110%);
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Gold glow that follows the pointer (--x/--y set by trackPointer in HomeClient) */
+.spot {
+  position: relative;
+}
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.spot:hover::before {
+  opacity: 1;
+}
+
+/* Expanding ring on markers for roles that are still active */
+.pulse {
+  position: relative;
+}
+.pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  animation: pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes pulse {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+/* Gold line draws across the top of a section, then fades into the divider */
+.draw-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0;
+  transform-origin: left;
+  pointer-events: none;
+}
+.reveal-ready .draw-rule.is-visible {
+  animation: draw-rule 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes draw-rule {
+  0% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  65% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+/* Project screenshots ease out of a zoom as they are revealed; hover uses `scale` separately */
+.reveal-ready .reveal .shot-img {
+  transform: scale(1.1);
+  transition:
+    transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-ready .reveal.is-visible .shot-img {
+  transform: none;
+}
+
+/* White certificates glare on the dark theme until they're looked at */
+.dark .cert-paper img {
+  filter: brightness(0.9);
+  transition: filter 0.3s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dark .group:hover .cert-paper img {
+  filter: none;
+}
+
+/* Work page: a pool of light from above, and frames that throw a shadow on the wall */
+.exhibit-spot {
+  background: radial-gradient(ellipse 62% 78% at 50% 0%, var(--exhibit-light), transparent 72%);
+  pointer-events: none;
+}
+.exhibit-frame {
+  box-shadow: 0 24px 48px -12px var(--exhibit-shadow);
+}
+.exhibit-frame:hover {
+  box-shadow: 0 34px 64px -14px var(--exhibit-shadow);
+}
+
+/* The lights flicker on as the visitor arrives, then the piece comes up out of the dark */
+.reveal-ready .reveal .exhibit-spot {
+  opacity: 0;
+}
+.reveal-ready .reveal.is-visible .exhibit-spot {
+  opacity: 1;
+  animation: exhibit-flicker 1.3s linear 0.1s backwards;
+}
+@keyframes exhibit-flicker {
+  0% { opacity: 0; }
+  12% { opacity: 0.7; }
+  20% { opacity: 0.15; }
+  34% { opacity: 0.9; }
+  42% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+.exhibit-art {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s;
+}
+.exhibit-approach {
+  transform-style: preserve-3d;
+  perspective: 1400px;
+}
+.reveal-ready .reveal .exhibit-art {
+  filter: brightness(0.35);
+}
+.reveal-ready .reveal.is-visible .exhibit-art {
+  filter: none;
+}
+
+/* Two curtains part to unveil the piece */
+.exhibit-curtain {
+  display: none;
+}
+.reveal-ready .exhibit-curtain {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  z-index: 10;
+  background: var(--exhibit-mat);
+  transition: transform 1.25s cubic-bezier(0.76, 0, 0.24, 1) 0.35s;
+}
+.exhibit-curtain-left {
+  left: 0;
+  transform-origin: left;
+  border-right: 1px solid var(--accent);
+}
+.exhibit-curtain-right {
+  right: 0;
+  transform-origin: right;
+  border-left: 1px solid var(--accent);
+}
+.reveal-ready .is-visible .exhibit-curtain {
+  transform: scaleX(0);
+}
+
+/* Glare slides across the frame with the mouse */
+.exhibit-glare {
+  z-index: 20;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.13), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.exhibit-art:hover .exhibit-glare {
+  opacity: 1;
+}
+
+/* The label writes itself in beside the piece, line by line; --n is the line's place in the order */
+.reveal-ready .reveal .exhibit-line {
+  opacity: 0;
+  transform: translateX(calc(var(--turn, 1) * 28px));
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.3s + var(--n, 0) * 80ms);
+}
+.reveal-ready .reveal.is-visible .exhibit-line {
+  opacity: 1;
+  transform: none;
+}
+.exhibit-word-in {
+  display: inline-block;
+}
+.reveal-ready .reveal .exhibit-word-in {
+  transform: translateY(115%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.3s + var(--n, 0) * 80ms);
+}
+.reveal-ready .reveal.is-visible .exhibit-word-in {
+  transform: none;
+}
+.reveal-ready .reveal .exhibit-tick {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+.reveal-ready .reveal.is-visible .exhibit-tick {
+  transform: none;
+}
+
+/* Studies are hung one at a time, and sway to rest */
+.exhibit-hang {
+  transform-origin: top center;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s;
+}
+.exhibit-hang:hover {
+  transform: translateY(-5px) rotate(-1deg);
+}
+.reveal-ready .reveal .exhibit-hang {
+  opacity: 0;
+}
+.reveal-ready .reveal.is-visible .exhibit-hang {
+  opacity: 1;
+  animation: exhibit-hang 1.4s cubic-bezier(0.22, 1, 0.36, 1) calc(0.25s + var(--n, 0) * 170ms) backwards;
+}
+@keyframes exhibit-hang {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px) rotate(-7deg);
+  }
+  40% {
+    opacity: 1;
+    transform: rotate(3.5deg);
+  }
+  70% {
+    transform: rotate(-1.5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Walking up to a piece when it's opened */
+.exhibit-zoom {
+  z-index: 1;
+  animation: exhibit-zoom 0.62s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes exhibit-zoom {
+  to {
+    transform: translate(var(--tx), var(--ty)) scale(var(--s));
+  }
+}
+.exhibit-zoom-fade {
+  z-index: 2;
+  animation: exhibit-zoom-fade 0.32s linear 0.3s both;
+}
+@keyframes exhibit-zoom-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Everything that moves on its own or with the scrollbar stays out of reduced motion */
+.exhibit-mote {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* A slow beam crosses the entrance, then rests behind the title */
+  .exhibit-sweep {
+    background: radial-gradient(ellipse 42% 90% at 50% 0%, var(--exhibit-light), transparent 72%);
+    animation: exhibit-sweep 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+  @keyframes exhibit-sweep {
+    from {
+      opacity: 0;
+      transform: translateX(45%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(-22%);
+    }
+  }
+
+  .exhibit-cue {
+    display: inline-block;
+    animation: exhibit-cue 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  @keyframes exhibit-cue {
+    50% {
+      transform: translateY(6px);
+    }
+  }
+
+  /* Dust drifting up through the light */
+  .is-visible .exhibit-mote {
+    display: block;
+    position: absolute;
+    left: var(--mote-x);
+    top: var(--mote-y);
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0;
+    animation: exhibit-mote var(--mote-t) cubic-bezier(0.45, 0, 0.55, 1) var(--mote-d) infinite;
+  }
+  .exhibit-mote:nth-child(1) { --mote-x: 18%; --mote-y: 62%; --mote-t: 9s; --mote-d: 0.4s; }
+  .exhibit-mote:nth-child(2) { --mote-x: 34%; --mote-y: 22%; --mote-t: 12s; --mote-d: 2.2s; }
+  .exhibit-mote:nth-child(3) { --mote-x: 49%; --mote-y: 8%; --mote-t: 8s; --mote-d: 1.1s; }
+  .exhibit-mote:nth-child(4) { --mote-x: 63%; --mote-y: 11%; --mote-t: 11s; --mote-d: 3.4s; }
+  .exhibit-mote:nth-child(5) { --mote-x: 80%; --mote-y: 70%; --mote-t: 10s; --mote-d: 0.8s; }
+  .exhibit-mote:nth-child(6) { --mote-x: 92%; --mote-y: 30%; --mote-t: 13s; --mote-d: 4.6s; }
+  @keyframes exhibit-mote {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0);
+    }
+    25% {
+      opacity: 0.55;
+    }
+    75% {
+      opacity: 0.3;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(26px, -90px);
+    }
+  }
+
+  /* The mouse carries a soft light around the room */
+  @media (hover: hover) and (pointer: fine) {
+    .exhibit-torch {
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 9%, transparent), transparent 72%);
+      opacity: 0;
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .exhibit-room:hover .exhibit-torch {
+      opacity: 1;
+    }
+  }
+
+  /* Scroll-linked: the piece turns to face the visitor, holds, then falls back into the dark.
+     Each room is its own timeline, so images inside clipped covers can follow it too. */
+  @supports (animation-timeline: view()) {
+    .exhibit-room {
+      view-timeline-name: --room;
+    }
+    .exhibit-approach {
+      animation: exhibit-approach linear both;
+      animation-timeline: --room;
+      animation-range: cover 0% cover 100%;
+    }
+    @keyframes exhibit-approach {
+      0% {
+        opacity: 0.25;
+        transform: perspective(1400px) translateY(70px) rotateY(calc(var(--turn) * 16deg)) scale(0.84);
+      }
+      32%,
+      60% {
+        opacity: 1;
+        transform: none;
+      }
+      82%,
+      100% {
+        opacity: 0.2;
+        transform: perspective(1400px) translateY(-30px) scale(0.93);
+      }
+    }
+    .exhibit-cover .shot-img {
+      scale: 1.1;
+      animation: exhibit-drift linear both;
+      animation-timeline: --room;
+      animation-range: cover 0% cover 100%;
+    }
+    @keyframes exhibit-drift {
+      from {
+        translate: 0 -4.5%;
+      }
+      to {
+        translate: 0 4.5%;
+      }
+    }
+    .exhibit-float {
+      animation: exhibit-float linear both;
+      animation-timeline: --room;
+      animation-range: cover 0% cover 100%;
+    }
+    @keyframes exhibit-float {
+      from {
+        translate: 0 56px;
+      }
+      to {
+        translate: 0 -56px;
+      }
+    }
+  }
+}
+
+/* Each work has its own room. Colours first: every room repaints the shared tokens for both themes. */
+.room-circuit {
+  --accent: #5cc8ff;
+  --background: #050b12;
+  --rule: #14263a;
+  --rule-strong: #25496b;
+  --exhibit-mat: #0a1520;
+  --exhibit-light: rgb(92 200 255 / 0.14);
+  background-color: var(--background);
+}
+.light .room-circuit {
+  --accent: #0b5f96;
+  --background: #edf4f9;
+  --rule: #cfdfeb;
+  --rule-strong: #9dbdd4;
+  --exhibit-mat: #ffffff;
+  --exhibit-light: rgb(255 255 255 / 0.9);
+}
+.room-browser {
+  --accent: #b3a6ff;
+  --background: #0e0c1b;
+  --rule: #231f3d;
+  --rule-strong: #443c70;
+  --exhibit-mat: #16132a;
+  --exhibit-light: rgb(179 166 255 / 0.16);
+  background-color: var(--background);
+}
+.light .room-browser {
+  --accent: #5a45c7;
+  --background: #f1effb;
+  --rule: #dbd6f2;
+  --rule-strong: #b3aadf;
+  --exhibit-mat: #ffffff;
+  --exhibit-light: rgb(255 255 255 / 0.9);
+}
+.room-case {
+  --accent: #4fd1b5;
+  --background: #05110e;
+  --surface: #0a1c18;
+  --rule: #14302a;
+  --rule-strong: #235048;
+  --exhibit-mat: #0a1c18;
+  background-color: var(--background);
+}
+.light .room-case {
+  --accent: #0b7a66;
+  --background: #eef7f4;
+  --surface: #ffffff;
+  --rule: #cfe5de;
+  --rule-strong: #9ccabd;
+  --exhibit-mat: #ffffff;
+}
+.room-film {
+  --accent: #ff7b72;
+  --background: #120707;
+  --rule: #33191a;
+  --rule-strong: #5c2c2c;
+  --exhibit-mat: #1b0d0d;
+  background-color: var(--background);
+}
+.light .room-film {
+  --accent: #b3261e;
+  --background: #fbf1ef;
+  --rule: #f0d9d5;
+  --rule-strong: #dcaaa4;
+  --exhibit-mat: #ffffff;
+}
+
+/* Circuit lab: a faint engineering grid, tech tokens that boot up, and a line that scans the piece in */
+.room-circuit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.circuit-frame {
+  padding: 8px;
+}
+.circuit-frame .exhibit-cover > div {
+  border-color: var(--rule-strong);
+}
+.circuit-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 0 solid var(--accent);
+  z-index: 5;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.circuit-frame:hover .circuit-corner {
+  width: 34px;
+  height: 34px;
+}
+.circuit-corner-tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.circuit-corner-tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.circuit-corner-bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+.circuit-corner-br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+.circuit-scan {
+  display: none;
+}
+.reveal-ready .reveal .circuit-reveal {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
+}
+.reveal-ready .reveal.is-visible .circuit-reveal {
+  clip-path: inset(0 0 0 0);
+}
+.reveal-ready .reveal.is-visible .circuit-scan {
+  display: block;
+  position: absolute;
+  inset: 8px;
+  z-index: 6;
+  pointer-events: none;
+  animation: circuit-scan 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.3s both;
+}
+.circuit-scan::before {
+  content: "";
+  display: block;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 18px 3px var(--accent);
+}
+@keyframes circuit-scan {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+.reveal-ready .reveal .circuit-boot {
+  opacity: 0;
+}
+.reveal-ready .reveal.is-visible .circuit-boot {
+  opacity: 1;
+  animation: circuit-boot 0.5s steps(1) calc(0.35s + var(--n, 0) * 80ms) backwards;
+}
+.circuit-boot {
+  transition: border-color 0.3s;
+}
+@keyframes circuit-boot {
+  0% { opacity: 0; }
+  25% { opacity: 0.8; }
+  45% { opacity: 0.15; }
+  65% { opacity: 1; }
+  80% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* Browser window: the page opens from the middle of the window */
+.reveal-ready .reveal .browser-window .exhibit-cover {
+  clip-path: circle(0% at 50% 50%);
+  transition: clip-path 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.35s;
+}
+.reveal-ready .reveal.is-visible .browser-window .exhibit-cover {
+  clip-path: circle(80% at 50% 50%);
+}
+.reveal-ready .reveal .browser-float {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(0.2s + var(--n, 0) * 140ms),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(0.2s + var(--n, 0) * 140ms),
+    border-color 0.3s;
+}
+.reveal-ready .reveal.is-visible .browser-float {
+  opacity: 1;
+  transform: none;
+}
+
+/* Display cases: a light strip comes on along the top, then a reflection crosses the glass */
+.vitrine {
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s;
+}
+.vitrine:hover {
+  transform: translateY(-4px);
+}
+.vitrine-light {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 22px 3px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.reveal-ready .reveal .vitrine-light {
+  transform: scaleX(0);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+.reveal-ready .reveal.is-visible .vitrine-light {
+  transform: none;
+}
+.vitrine-glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.1) 50%, transparent 65%);
+  transform: translateX(-110%);
+}
+.reveal-ready .reveal.is-visible .vitrine-glass {
+  animation: vitrine-glass 1.4s cubic-bezier(0.45, 0, 0.55, 1) 0.5s;
+}
+.vitrine:hover .vitrine-glass {
+  transform: translateX(110%);
+  transition: transform 0.9s cubic-bezier(0.45, 0, 0.55, 1);
+}
+@keyframes vitrine-glass {
+  to {
+    transform: translateX(110%);
+  }
+}
+
+/* Film strip: swipe through it on a phone; sprocket marks run along both edges */
+.film-strip {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.film-track {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  padding: 16px 20px;
+}
+.film-track::before,
+.film-track::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--rule-strong) 0 14px, transparent 14px 34px);
+}
+.film-track::before {
+  top: 0;
+}
+.film-track::after {
+  bottom: 0;
+}
+.film-frame {
+  width: min(80vw, 440px);
+  scroll-snap-align: center;
+}
+.reveal-ready .reveal .film-track {
+  transform: translateX(14%);
+  transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+.reveal-ready .reveal.is-visible .film-track {
+  transform: none;
+}
+
+/* Poster: words rise when the room is reached */
+@media (min-width: 640px) {
+  .poster-word {
+    text-wrap: nowrap;
+  }
+}
+.reveal-ready .reveal .poster-word {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 1s cubic-bezier(0.22, 1, 0.36, 1) calc(0.1s + var(--n, 0) * 140ms),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1) calc(0.1s + var(--n, 0) * 140ms);
+}
+.reveal-ready .reveal.is-visible .poster-word {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Studies in the browser room hover gently, out of step with each other */
+  .reveal.is-visible .browser-float {
+    animation: browser-float 5s cubic-bezier(0.45, 0, 0.55, 1) calc(1.2s + var(--n, 0) * 0.7s) infinite;
+  }
+  .browser-float:hover {
+    animation-play-state: paused;
+  }
+  @keyframes browser-float {
+    50% {
+      translate: 0 -8px;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    /* The window tips up to face the visitor */
+    .browser-stage {
+      perspective: 1600px;
+    }
+    .browser-approach {
+      transform-origin: center bottom;
+      animation: browser-approach linear both;
+      animation-timeline: --room;
+      animation-range: cover 0% cover 45%;
+    }
+    @keyframes browser-approach {
+      from {
+        transform: rotateX(24deg) translateY(50px) scale(0.9);
+      }
+      to {
+        transform: none;
+      }
+    }
+
+    /* Poster words come up out of the dark one at a time */
+    .poster-word {
+      animation: poster-word linear both;
+      animation-timeline: --room;
+      animation-range: cover calc(12% + var(--n, 0) * 8%) cover calc(24% + var(--n, 0) * 8%);
+    }
+    @keyframes poster-word {
+      from {
+        color: var(--tone-700);
+      }
+      to {
+        color: var(--foreground);
+      }
+    }
+
+    /* With a mouse, the room pins and the strip travels past as the visitor scrolls */
+    @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+      .film-pin {
+        height: 320vh;
+      }
+      .film-sticky {
+        position: sticky;
+        top: 56px;
+        min-height: calc(100vh - 56px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: 32px;
+      }
+      .film-strip {
+        overflow: visible;
+      }
+      .reveal-ready .reveal .film-track,
+      .film-track {
+        transition: none;
+        transform: none;
+        animation: film-travel linear both;
+        animation-timeline: --room;
+        animation-range: contain 4% contain 96%;
+      }
+      @keyframes film-travel {
+        from {
+          translate: 0 0;
+        }
+        to {
+          translate: calc(100vw - 100%) 0;
+        }
+      }
+    }
+  }
+}
+
+/* Tool tokens arrive one by one after their group; --j is the token's position */
+.pop {
+  display: inline-block;
+}
+.reveal-ready .reveal .pop {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 70ms + var(--j, 0) * 30ms + 150ms);
+}
+.reveal-ready .reveal.is-visible .pop {
+  opacity: 1;
+  transform: none;
+}
+
+/* Career timeline bars grow from their start date, one after another; --j is the bar's position */
+.bar-grow {
+  transform-origin: left;
+}
+.reveal-ready .reveal .bar-grow {
+  transform: scaleX(0);
+  transition:
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--j, 0) * 90ms + 200ms), 0s;
+}
+.reveal-ready .reveal.is-visible .bar-grow {
+  transform: none;
+}
+
+/* Sub-headings read like code comments */
+.label-comment::before {
+  content: "// ";
+  color: var(--accent);
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Underlined text link used across the site */
+.ink-link {
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.15s, color 0.15s;
+}
+.ink-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+}
+
+/* Leftover white/black alpha utilities on older pages: keep them readable on paper */
+.light .text-white {
+  color: var(--foreground) !important;
+}
+.light [class*="bg-white/5"],
+.light [class*="bg-white/10"] {
+  background: rgba(20, 17, 10, 0.04) !important;
+}
+.light [class*="border-white/"] {
+  border-color: var(--rule) !important;
+}
+.light [class*="bg-black/40"],
+.light [class*="bg-black/60"] {
+  background: rgba(250, 247, 240, 0.75) !important;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-in {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* Printing (the résumé page): plain black on white, no site chrome */
+@media print {
+  :root,
+  .dark,
+  .light {
+    --background: #ffffff;
+    --foreground: #000000;
+    --surface: #ffffff;
+    --rule: #d4d4d4;
+    --rule-strong: #a3a3a3;
+    --accent: #000000;
+    --tone-200: #111111;
+    --tone-300: #1f1f1f;
+    --tone-400: #3a3a3a;
+    --tone-500: #555555;
+    --tone-600: #6b6b6b;
+    --tone-700: #8a8a8a;
+  }
+  @page {
+    size: A4;
+    margin: 14mm 14mm;
+  }
+  nav,
+  footer,
+  .no-print,
+  nextjs-portal {
+    display: none !important;
+  }
+  html {
+    font-size: 12px;
+  }
+  .resume {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .resume-block {
+    padding: 10px 0;
+    grid-template-columns: 110px 1fr;
+    gap: 16px;
+  }
+  .resume-keep {
+    break-inside: avoid;
+  }
+  .reveal,
+  .pop,
+  .bar-grow {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  a {
+    text-decoration: none;
+  }
+}
+
+/* Data center: a lit aisle under cable trays, cabinets on a raised floor. The hardware stays dark
+   in both themes, as real racks do, and all of it is drawn for the look of the room. */
+.room-servers {
+  --accent: #56d98a;
+  --background: #06080a;
+  --surface: #0e1316;
+  --rule: #1b2227;
+  --rule-strong: #303a40;
+  background-color: var(--background);
+}
+.light .room-servers {
+  --accent: #0f7a45;
+  --background: #e9edef;
+  --surface: #ffffff;
+  --rule: #cdd5d9;
+  --rule-strong: #a3afb5;
+}
+/* A ladder tray running the length of the aisle */
+.dc-tray {
+  height: 18px;
+  border-block: 2px solid var(--rule-strong);
+  background-image: repeating-linear-gradient(90deg, var(--rule-strong) 0 2px, transparent 2px 22px);
+}
+.dc-lamps {
+  position: relative;
+  z-index: 0;
+  padding-block: 8px 0;
+}
+.reveal-ready .dc-lamps.reveal {
+  opacity: 1;
+  transform: none;
+}
+.dc-lamp {
+  position: relative;
+  justify-self: start;
+  width: 62%;
+  height: 5px;
+  border-radius: 1px;
+  background-color: #dff1ff;
+  box-shadow: 0 0 14px 2px rgb(160 215 255 / 0.55);
+}
+/* The pool of cold light each lamp throws on the wall behind the cabinet */
+.dc-lamp::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -30%;
+  right: -60%;
+  top: 4px;
+  height: 480px;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 75% at 50% 0, rgb(120 190 255 / 0.17), transparent 72%);
+}
+.light .dc-lamp {
+  background-color: #ffffff;
+  box-shadow: 0 0 0 1px var(--rule-strong);
+}
+.light .dc-lamp::after {
+  display: none;
+}
+.dc-aisle-scroll {
+  overflow-x: visible;
+}
+.dc-aisle-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+@media (min-width: 768px) {
+  .dc-aisle-scroll {
+    overflow-x: auto;
+    padding-bottom: 18px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule-strong) transparent;
+  }
+  .dc-aisle-inner {
+    min-width: 100%;
+    width: max-content;
+  }
+  .dc-aisle-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(290px, 1fr);
+    gap: 24px;
+  }
+}
+.dc-row {
+  margin-top: 56px;
+}
+/* Raised floor tiles running back under the cabinets */
+.dc-floor {
+  display: none;
+  position: absolute;
+  z-index: -1;
+  left: -50vw;
+  right: -50vw;
+  bottom: -72px;
+  height: 180px;
+  pointer-events: none;
+  opacity: 0.9;
+  background-image:
+    linear-gradient(var(--rule-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule-strong) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: center bottom;
+  transform: perspective(420px) rotateX(58deg);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(to bottom, transparent, #000 70%);
+}
+@media (min-width: 768px) {
+  .dc-floor {
+    display: block;
+  }
+}
+.rack-wrap {
+  position: relative;
+}
+/* Cable bundles dropping out of the tray into the top of each cabinet */
+.rack-cables {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  right: 9%;
+  bottom: 100%;
+  height: 68px;
+  gap: 2px;
+  pointer-events: none;
+}
+.rack-wrap:first-of-type .rack-cables {
+  display: flex;
+}
+@media (min-width: 768px) {
+  .rack-cables {
+    display: flex;
+  }
+}
+.rack-cable {
+  display: block;
+  width: 2px;
+  background-color: #3f8cff;
+}
+.rack-cable:nth-child(2) {
+  background-color: #e0b13a;
+}
+.rack-cable:nth-child(3) {
+  background-color: #56d98a;
+}
+.rack-cable:nth-child(4) {
+  background-color: #8f9ca1;
+}
+.rack-cable:nth-child(5) {
+  background-color: #e0675f;
+}
+.rack {
+  --rack-ink: #eef2ef;
+  --rack-dim: #a9b5b9;
+  --rack-edge: #2f3a40;
+  --rack-led: #56d98a;
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--rack-edge);
+  border-top-width: 0;
+  background-color: #0b0f11;
+  padding: 0 8px 0;
+  box-shadow:
+    inset 6px 0 0 #12181b,
+    inset -6px 0 0 #12181b,
+    0 30px 40px -24px rgb(0 0 0 / 0.9);
+}
+/* The perforated top of the cabinet */
+.rack-cap {
+  display: block;
+  height: 14px;
+  margin-inline: -8px;
+  border-top: 1px solid var(--rack-edge);
+  border-bottom: 1px solid var(--rack-edge);
+  background-color: #1a2125;
+  background-image: radial-gradient(circle, #05070a 1px, transparent 1.5px);
+  background-size: 6px 6px;
+}
+.rack-head {
+  min-height: 64px;
+  padding: 10px 6px 10px;
+}
+.rack-name {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: var(--rack-ink);
+}
+.rack-count {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--rack-dim);
+}
+/* The switch at the top of the rack */
+.rack-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  margin-inline: 16px;
+  margin-bottom: 4px;
+  border: 1px solid var(--rack-edge);
+  background-color: #171d21;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+.rack-switch-ports {
+  display: grid;
+  grid-template-columns: repeat(12, 8px);
+  gap: 3px;
+}
+.port {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #39444a;
+  background-color: #070a0c;
+}
+.port:nth-child(3n + 1) {
+  background-color: var(--rack-led);
+  border-color: #2b6b47;
+}
+.port:nth-child(5n + 2) {
+  background-color: #e0b13a;
+  border-color: #6b5620;
+}
+/* The mounting rails down each side, punched with holes */
+.rack-bay {
+  display: grid;
+  gap: 4px;
+  padding: 4px 16px;
+  background-color: #161c20;
+  background-image:
+    radial-gradient(circle, #05070a 1.5px, transparent 2px),
+    radial-gradient(circle, #05070a 1.5px, transparent 2px);
+  background-size: 8px 14px;
+  background-repeat: repeat-y;
+  background-position: 2px top, calc(100% - 2px) top;
+}
+.rack-bay li {
+  position: relative;
+  /* Seen from slightly above, so a unit pulled towards the viewer shows its lid */
+  perspective: 700px;
+  perspective-origin: 50% -320%;
+  /* Perspective gives every slot its own layer, so the slot holding the pulled-out unit has to sit
+     above its neighbours. It stays raised until the unit has slid back in. */
+  z-index: 0;
+  transition: z-index 0s 0.8s;
+}
+.rack-bay li:has(> .unit[aria-pressed="true"]) {
+  z-index: 1;
+  transition-delay: 0s;
+}
+/* The empty bay left behind once a unit is pulled out: the dark inside of the rack and its two slide rails */
+.rack-bay li:has(> .unit)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px dashed #2a3338;
+  background-color: #070a0c;
+  background-image:
+    linear-gradient(#5b6970, #5b6970),
+    linear-gradient(#5b6970, #5b6970),
+    radial-gradient(ellipse at center, #10161a, #070a0c 70%);
+  background-size: 3px 70%, 3px 70%, 100% 100%;
+  background-position: 6px center, calc(100% - 6px) center, 0 0;
+  background-repeat: no-repeat;
+}
+/* Rack unit numbers, stamped on the left rail */
+.rack-bay li::before {
+  content: attr(data-u);
+  position: absolute;
+  top: 50%;
+  left: -15px;
+  width: 13px;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 14px;
+  text-align: center;
+  color: #7f8d92;
+  background-color: #161c20;
+}
+.rack-base {
+  display: block;
+  height: 14px;
+  margin-inline: -8px;
+  border-top: 1px solid var(--rack-edge);
+  background-color: #12181b;
+  background-image: repeating-linear-gradient(90deg, #05070a 0 3px, transparent 3px 8px);
+  background-size: 50% 4px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.unit {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: 8px 10px;
+  width: 100%;
+  min-height: 124px;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid var(--rack-edge);
+  background-color: #14191d;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  transform-style: preserve-3d;
+  transition:
+    opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.6, -0.15, 0.25, 1),
+    background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Thumbscrews on the rack ears */
+.unit::before,
+.unit::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 9999px;
+  background-color: #475359;
+}
+.unit::before {
+  left: 3px;
+}
+.unit::after {
+  right: 3px;
+}
+.unit:hover {
+  background-color: #1a2125;
+}
+.unit:active:not([aria-pressed="true"]) {
+  transform: translateZ(-4px);
+}
+.unit:focus-visible {
+  outline: 2px solid var(--rack-led);
+  outline-offset: 2px;
+}
+/* Pulled out of the rack, towards the viewer */
+/* Pulled out along its rails, then lifted clear of the rack so the units around it stay in view.
+   It slides back in when another unit is chosen. */
+.unit[aria-pressed="true"] {
+  z-index: 1;
+  opacity: 0;
+  transform: translateZ(110px);
+  transition:
+    opacity 0.3s 0.3s ease-in,
+    transform 0.7s cubic-bezier(0.6, -0.15, 0.25, 1),
+    background-color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+  border-color: var(--rack-led);
+  background-color: #1d262a;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 16px 30px -8px rgb(0 0 0 / 0.9),
+    0 0 18px -6px var(--rack-led);
+}
+/* The top of the chassis, laid flat from the faceplate back into the rack, with a slide rail
+   down each side. Its depth matches how far the unit is pulled out, so it ends at the rack face. */
+.unit-lid {
+  position: absolute;
+  bottom: 100%;
+  left: -1px;
+  right: -1px;
+  height: 64px;
+  pointer-events: none;
+  transform-origin: bottom;
+  transform: rotateX(90deg);
+  border-inline: 3px solid #5b6970;
+  background-color: #1a2125;
+  background-image:
+    repeating-linear-gradient(90deg, #0b0f11 0 2px, transparent 2px 7px),
+    linear-gradient(#232c31, #12181b);
+  background-size: 40% 40%, 100% 100%;
+  background-position: center 30%, 0 0;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.3s 0.4s;
+}
+.unit[aria-pressed="true"] .unit-lid {
+  opacity: 1;
+  transition-delay: 0s;
+}
+.unit-leds {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+.led {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+}
+.led-power {
+  background-color: var(--rack-led);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--rack-led) 70%, transparent);
+}
+.led-activity {
+  background-color: #e0b13a;
+}
+.unit-host {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.05rem;
+  letter-spacing: -0.01em;
+  color: var(--rack-ink);
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.unit-purpose {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--rack-dim);
+}
+/* The hosting company, printed like an asset tag stuck on the faceplate */
+.unit-tag {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 1px 6px;
+  border: 1px solid #39444a;
+  background-color: #0b0f11;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rack-dim);
+}
+/* A row of drive bays along the bottom of the faceplate */
+.unit-bays {
+  grid-column: 1 / -1;
+  align-self: end;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+}
+.bay {
+  position: relative;
+  display: block;
+  height: 12px;
+  border: 1px solid #2a3338;
+  background-color: #0b0f11;
+}
+.bay::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background-color: var(--rack-led);
+}
+.unit-blank {
+  min-height: 124px;
+  border: 1px solid #20282d;
+  background-color: #0e1215;
+  background-image: repeating-linear-gradient(90deg, #1f272c 0 2px, transparent 2px 6px);
+  background-size: 70% 40px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+/* The trunk cable from the raised aisle floor down to the operations console */
+.panel-cable {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 2px;
+  height: 80px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background-color: var(--accent);
+}
+@media (min-width: 768px) {
+  .panel-cable {
+    display: block;
+  }
+}
+.server-panel {
+  position: relative;
+  scroll-margin: 72px 0 16px;
+  border: 1px solid var(--rule-strong);
+  background-color: var(--surface);
+  padding: 20px;
+}
+@media (min-width: 768px) {
+  .server-panel {
+    padding: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .unit-details {
+    animation: unit-details 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  /* The aisle lights come on one by one, then each cabinet powers up, unit by unit */
+  .reveal-ready .dc-lamps:not(.is-visible) .dc-lamp {
+    opacity: 0;
+  }
+  .dc-lamps.is-visible .dc-lamp {
+    animation: lamp-on 1.1s calc(var(--l, 0) * 220ms) steps(1) both;
+  }
+  .reveal-ready .rack:not(.is-visible) :is(.led, .port, .bay) {
+    opacity: 0.15;
+    box-shadow: none;
+  }
+  .rack.is-visible .led-power {
+    animation: led-boot 0.6s calc(0.9s + var(--u, 0) * 90ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .rack.is-visible .led-activity {
+    animation: led-activity 3.4s calc(1.6s + var(--u, 0) * 430ms) infinite both;
+  }
+  .rack.is-visible .port:nth-child(3n + 1) {
+    animation: led-activity 2.6s calc(1.2s + var(--u, 0) * 120ms) infinite both;
+  }
+  .rack.is-visible .port:nth-child(6n + 4) {
+    animation-duration: 1.9s;
+    animation-delay: calc(1.5s + var(--u, 0) * 170ms);
+  }
+  .rack.is-visible .bay:nth-child(2n + 1)::after {
+    animation: led-activity 2.9s calc(1.4s + var(--u, 0) * 260ms) infinite both;
+  }
+  .rack.is-visible .bay:nth-child(3n)::after {
+    animation: led-activity 2.1s calc(1.8s + var(--u, 0) * 190ms) infinite both;
+  }
+}
+@keyframes lamp-on {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.8;
+  }
+  20% {
+    opacity: 0.1;
+  }
+  34% {
+    opacity: 0.9;
+  }
+  42% {
+    opacity: 0.2;
+  }
+  58% {
+    opacity: 1;
+  }
+}
+@keyframes unit-details {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes led-boot {
+  0%,
+  40% {
+    opacity: 0.15;
+  }
+  55% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.3;
+  }
+}
+@keyframes led-activity {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  8% {
+    opacity: 1;
+  }
+  14% {
+    opacity: 0.2;
+  }
+  22% {
+    opacity: 0.9;
+  }
+  30% {
+    opacity: 0.2;
+  }
+  61% {
+    opacity: 0.2;
+  }
+  66% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 0.2;
+  }
+}
+
+/* The mobile room: warm light around a phone that really works. The phone keeps its own colours in both themes. */
+.room-phone {
+  --accent: #ff9a62;
+  --background: #0f0a07;
+  --rule: #2a1d15;
+  --rule-strong: #4a3425;
+  --exhibit-mat: #1a120c;
+  background-color: var(--background);
+}
+.light .room-phone {
+  --accent: #b4501a;
+  --background: #fbf2ea;
+  --rule: #efdccd;
+  --rule-strong: #dcbda6;
+  --exhibit-mat: #ffffff;
+}
+.phone-halo {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: 8%;
+  width: 620px;
+  height: 620px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 66%);
+}
+.phone-halo-center {
+  left: 50%;
+  right: auto;
+  transform: translate(-50%, -50%);
+}
+.phone {
+  --app-accent: #ff9a62;
+  position: relative;
+  flex: none;
+  width: 300px;
+  height: 620px;
+  padding: 10px;
+  border-radius: 48px;
+  border: 1px solid #4b4640;
+  background-color: #17140f;
+  box-shadow:
+    inset 0 0 0 2px #2c2822,
+    0 40px 70px -28px rgb(0 0 0 / 0.75);
+}
+.phone-button {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background-color: #3a352e;
+}
+.phone-button-power {
+  right: -3px;
+  top: 150px;
+  height: 64px;
+}
+.phone-button-volume {
+  left: -3px;
+  top: 128px;
+  height: 92px;
+}
+.phone-screen {
+  --app-bg: #0d0c0b;
+  --app-card: #1c1a18;
+  --app-ink: #f6f2ec;
+  --app-dim: #a39d94;
+  --app-line: #2e2b27;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 38px;
+  color: var(--app-ink);
+  background-color: var(--app-bg);
+  transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.phone-screen.is-light {
+  --app-accent: #c2541b;
+  --app-bg: #f6f3ee;
+  --app-card: #ffffff;
+  --app-ink: #1a1714;
+  --app-dim: #6d665d;
+  --app-line: #e4ddd3;
+}
+.phone-status {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 46px;
+  padding: 8px 22px 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+.phone-island {
+  width: 78px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: #000;
+}
+.phone-signal {
+  justify-self: end;
+  width: 28px;
+  height: 12px;
+}
+.app-toast {
+  position: absolute;
+  z-index: 2;
+  top: 50px;
+  left: 12px;
+  right: 12px;
+  padding: 19px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--app-ink);
+  background-color: var(--app-card);
+  border: 1px solid var(--app-line);
+  box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.6);
+  opacity: 0;
+  transform: translateY(-16px);
+  pointer-events: none;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.app-toast.is-shown {
+  opacity: 1;
+  transform: none;
+}
+.app-view {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.app-track {
+  display: flex;
+  width: 300%;
+  height: 100%;
+  transform: translateX(calc(var(--tab, 0) * -100% / 3));
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.app-pane {
+  flex: 0 0 calc(100% / 3);
+  min-width: 0;
+  padding: 10px 16px 12px;
+}
+.app-kicker {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--app-dim);
+}
+.app-title {
+  margin-top: 2px;
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.app-card {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 18px;
+  background-color: var(--app-card);
+  border: 1px solid var(--app-line);
+}
+.app-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+.app-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--app-dim);
+  transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.app-dot.is-on {
+  background-color: var(--app-accent);
+}
+.app-elapsed {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--app-dim);
+}
+.app-punch {
+  display: block;
+  width: 156px;
+  height: 156px;
+  margin: 26px auto 22px;
+  border-radius: 9999px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a0d05;
+  cursor: pointer;
+  background-color: var(--app-accent);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--app-accent) 20%, transparent);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.phone-screen.is-light .app-punch {
+  color: #ffffff;
+}
+.app-punch:hover {
+  transform: scale(1.03);
+}
+.app-punch:active {
+  transform: scale(0.95);
+}
+.app-punch.is-on,
+.phone-screen.is-light .app-punch.is-on {
+  color: var(--app-ink);
+  background-color: var(--app-card);
+  box-shadow:
+    inset 0 0 0 2px var(--app-accent),
+    0 0 0 8px color-mix(in srgb, var(--app-accent) 20%, transparent);
+}
+.app-label {
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--app-dim);
+}
+.app-label + .app-card {
+  margin-top: 6px;
+}
+.app-latest,
+.app-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.app-latest span,
+.app-list li span {
+  color: var(--app-dim);
+}
+.app-list {
+  display: grid;
+  gap: 8px;
+}
+.app-chart {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  height: 176px;
+}
+.app-chart > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--app-dim);
+}
+.app-bar {
+  flex: 1;
+  width: 100%;
+  border-radius: 6px;
+  background-color: var(--app-accent);
+  transform-origin: bottom;
+  transform: scaleY(var(--h, 1));
+}
+.app-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.app-person span:not(.app-avatar) {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--app-dim);
+}
+.app-avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  font-size: 14px;
+  color: #1a0d05;
+  background-color: var(--app-accent);
+}
+.phone-screen.is-light .app-avatar {
+  color: #ffffff;
+}
+.app-settings {
+  padding-block: 2px;
+}
+.app-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  cursor: pointer;
+  border-bottom: 1px solid var(--app-line);
+}
+.app-row:last-child {
+  border-bottom: 0;
+}
+.app-switch {
+  width: 40px;
+  height: 24px;
+  padding: 2px;
+  border-radius: 9999px;
+  background-color: var(--app-line);
+  transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.app-switch span {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.app-switch.is-on {
+  background-color: var(--app-accent);
+}
+.app-switch.is-on span {
+  transform: translateX(16px);
+}
+.app-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 8px 8px 2px;
+  border-top: 1px solid var(--app-line);
+}
+.app-tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-block: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--app-dim);
+  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.app-tabs button[aria-current="page"] {
+  color: var(--app-accent);
+}
+.app-tabs svg {
+  width: 22px;
+  height: 22px;
+}
+.phone :is(button):focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+.phone-home {
+  display: block;
+  flex: none;
+  width: 110px;
+  height: 4px;
+  margin: 6px auto 8px;
+  border-radius: 9999px;
+  background-color: var(--app-ink);
+}
+/* Screenshots in phones: the front one faces the visitor, its neighbours angle away behind it */
+.showcase-stage {
+  --fit: 1;
+  position: relative;
+  height: 640px;
+  perspective: 1400px;
+  touch-action: pan-y;
+  user-select: none;
+}
+@media (max-width: 639px) {
+  .showcase-stage {
+    --fit: 0.82;
+    height: 530px;
+  }
+}
+/* A faint measuring grid behind the phones */
+.showcase-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0 -5% 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--rule-strong) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000, transparent);
+}
+.showcase-phone {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 300px;
+  margin-left: -150px;
+  cursor: pointer;
+  z-index: calc(3 - var(--d, 0));
+  opacity: calc(1 - var(--d, 0) * 0.45);
+  transform-origin: top center;
+  transform:
+    translateX(calc(var(--o, 0) * 58%))
+    rotateY(calc(var(--o, 0) * -16deg))
+    scale(calc(var(--fit) * (1 - var(--d, 0) * 0.16)));
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.light .showcase-phone:not(.is-front) {
+  opacity: calc(1 - var(--d, 0) * 0.2);
+}
+.showcase-phone.is-hidden,
+.light .showcase-phone.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.showcase-phone:not(.is-front):hover {
+  opacity: 0.85;
+}
+.showcase-phone:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 52px;
+}
+.showcase-phone .phone {
+  display: block;
+}
+.showcase-phone .phone-screen {
+  background-color: #000;
+}
+/* Otherwise the browser starts dragging the image and the swipe never finishes */
+.showcase-phone img {
+  pointer-events: none;
+}
+.showcase-caption {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 32px;
+  min-height: 118px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule-strong);
+}
+.showcase-caption > div:first-child {
+  flex: 1 1 280px;
+}
+.showcase-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.showcase-ticks {
+  display: flex;
+  align-items: center;
+  margin-right: 8px;
+}
+.showcase-ticks button {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-inline: 3px;
+  cursor: pointer;
+}
+.showcase-ticks span {
+  display: block;
+  width: 14px;
+  height: 2px;
+  background-color: var(--rule-strong);
+  transform-origin: left;
+  transition:
+    background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.showcase-ticks button:hover span {
+  background-color: var(--foreground);
+}
+.showcase-ticks button[aria-current="true"] span {
+  background-color: var(--accent);
+  transform: scaleX(1.7);
+}
+.showcase-ticks li:has(button[aria-current="true"]) {
+  margin-right: 10px;
+}
+.showcase-arrow {
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  color: var(--foreground);
+  border: 1px solid var(--rule-strong);
+  transition:
+    border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.showcase-arrow:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.showcase-arrow:active {
+  transform: scale(0.96);
+}
+:is(.showcase-ticks button, .showcase-arrow):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The phones lift into view, the front one first, then fan out to either side */
+  .reveal-ready .reveal:not(.is-visible) .showcase-phone {
+    opacity: 0;
+    transform: translateY(56px) scale(calc(var(--fit) * 0.94));
+  }
+  .reveal-ready .reveal.is-visible .showcase-phone {
+    transition-delay: calc(var(--i, 0) * 120ms);
+  }
+  /* The button breathes while the app waits for a tap */
+  .app-punch:not(.is-on) {
+    animation: app-breathe 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .app-pane:not(.is-active) .app-bar {
+    transform: scaleY(0);
+  }
+  .app-pane.is-active .app-bar {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(0.15s + var(--i, 0) * 60ms);
+  }
+}
+@keyframes app-breathe {
+  50% {
+    box-shadow: 0 0 0 16px color-mix(in srgb, var(--app-accent) 8%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .page-enter,
+  .corner,
+  .portrait-rim,
+  .portrait::after,
+  .portrait-img,
+  .logo-trace path,
+  .word-in,
+  .scroll-progress,
+  .pulse::after {
+    animation: none;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================
+   GITHUB CALENDAR OVERRIDES
+   ======================== */
+.calendar {
+  background-color: var(--surface) !important;
+  overflow: hidden;
+}
+
+.calendar .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.calendar h2 {
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  margin-bottom: 8px !important;
+}
+
+.calendar .contrib-footer {
+  font-size: 12px;
+  padding: 10px 0;
+}
+
+.calendar .js-calendar-graph-svg {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- RFID access control room: a reader on the wall beside the door it guards ---------- */
+.room-rfid {
+  --rfid-ok: #4ade80;
+  --rfid-bad: #f87171;
+  --rfid-wall: #0b0b0d;
+  --rfid-body: #17171b;
+  --rfid-edge: #2c2c33;
+  background-color: var(--background);
+}
+.light .room-rfid {
+  --rfid-ok: #15803d;
+  --rfid-bad: #b91c1c;
+  --rfid-wall: #ece8de;
+  --rfid-body: #2a2a30;
+  --rfid-edge: #4a4a52;
+}
+.rfid-wall {
+  min-height: 340px;
+  border: 1px solid var(--rule);
+  background:
+    radial-gradient(ellipse 60% 50% at 40% 30%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 46px, color-mix(in srgb, var(--rule) 60%, transparent) 46px 47px),
+    var(--rfid-wall);
+  overflow: hidden;
+}
+/* The floor line */
+.rfid-wall::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 10px;
+  background: var(--rule-strong);
+}
+.rfid-reader {
+  padding: 14px 14px 18px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--rfid-body), color-mix(in srgb, var(--rfid-body) 80%, black));
+  border: 1px solid var(--rfid-edge);
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+.rfid-led {
+  position: absolute;
+  top: 9px;
+  right: 12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #b45309;
+  box-shadow: 0 0 6px #b45309;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+[data-phase="reading"] .rfid-led { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+[data-phase="granted"] .rfid-led { background: var(--rfid-ok); box-shadow: 0 0 14px var(--rfid-ok); }
+[data-phase="denied"] .rfid-led { background: var(--rfid-bad); box-shadow: 0 0 14px var(--rfid-bad); }
+.rfid-screen {
+  margin-top: 10px;
+  padding: 8px 8px 7px;
+  border-radius: 4px;
+  background: #0d1a10;
+  border: 1px solid #000;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  color: #9be7b0;
+  text-shadow: 0 0 6px rgb(155 231 176 / 0.5);
+  min-height: 46px;
+}
+[data-phase="denied"] .rfid-screen { background: #1d0c0c; color: #ffb4b4; text-shadow: 0 0 6px rgb(255 140 140 / 0.5); }
+.rfid-screen-main { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
+.rfid-screen-sub { margin-top: 2px; font-size: 10px; opacity: 0.75; }
+.rfid-pad {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-top: 12px;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 1px dashed var(--rfid-edge);
+  color: color-mix(in srgb, var(--accent) 75%, white);
+}
+.rfid-pad-icon { width: 38%; height: 38%; }
+.rfid-wave {
+  position: absolute;
+  inset: 22%;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  opacity: 0;
+}
+.rfid-cable {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 64px;
+  background: var(--rfid-edge);
+}
+/* The door, and the lock whose bolt slides back on a granted tap */
+.rfid-door {
+  position: relative;
+  width: 150px;
+  height: 280px;
+  flex-shrink: 0;
+  border: 6px solid var(--rule-strong);
+  border-bottom: 0;
+  background: color-mix(in srgb, var(--rfid-wall) 70%, black);
+  perspective: 600px;
+}
+.rfid-door-leaf {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #3a2a12, #4a3616 60%, #3a2a12);
+  border: 1px solid #1d150a;
+  transform-origin: left center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.light .rfid-door-leaf { background: linear-gradient(90deg, #8a6a3a, #a07d48 60%, #8a6a3a); }
+[data-phase="granted"] .rfid-door-leaf { transform: rotateY(-28deg); }
+.rfid-handle {
+  position: absolute;
+  right: 14px;
+  top: 52%;
+  width: 22px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.rfid-lock {
+  position: absolute;
+  right: -6px;
+  top: 40%;
+  width: 14px;
+  height: 26px;
+  background: var(--rfid-body);
+  border: 1px solid var(--rfid-edge);
+}
+.rfid-bolt {
+  position: absolute;
+  right: 8px;
+  top: 9px;
+  width: 14px;
+  height: 6px;
+  background: #9a9aa3;
+  transition: transform 0.3s ease;
+}
+[data-phase="granted"] .rfid-bolt { transform: translateX(10px); }
+/* The demo cards */
+.rfid-card {
+  position: relative;
+  padding: 12px 14px;
+  border-radius: 10px;
+  aspect-ratio: 1.586;
+  border: 1px solid var(--rule-strong);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, opacity 0.3s;
+}
+.rfid-card:active:not(:disabled) { cursor: grabbing; }
+.rfid-card:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--accent); }
+.rfid-card:disabled { opacity: 0.5; cursor: not-allowed; }
+.rfid-card-dragging {
+  opacity: 0.32;
+  border-style: dashed;
+  border-color: var(--accent);
+}
+.rfid-drag-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  margin: 0;
+  will-change: transform;
+  box-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.85), 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.rfid-drag-ghost-over {
+  border-color: var(--accent);
+  box-shadow: 0 20px 44px -10px rgb(0 0 0 / 0.85), 0 0 24px -4px color-mix(in srgb, var(--accent) 65%, transparent);
+}
+.rfid-drop-hint {
+  position: absolute;
+  bottom: 7px;
+  color: var(--accent);
+  pointer-events: none;
+}
+[data-drag="dragging"] .rfid-pad {
+  border-color: color-mix(in srgb, var(--accent) 75%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+[data-drag="over"] .rfid-pad {
+  border-style: solid;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: inset 0 0 22px -6px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+[data-drag="over"] .rfid-led {
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+.rfid-card.rfid-card-ok { background: linear-gradient(135deg, #2b2410, #14120a); color: #f4e3a6; }
+.rfid-card.rfid-card-bad { background: linear-gradient(135deg, #24262b, #121316); color: #d4d4d8; }
+.rfid-chip {
+  display: block;
+  width: 26px;
+  height: 19px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #e6c45a, #9c7a1c);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25);
+}
+.rfid-card-bad .rfid-chip { background: linear-gradient(135deg, #b8b8c0, #6b6b74); }
+/* The card that comes up to the pad when tapped */
+.rfid-tapped {
+  position: absolute;
+  width: 78%;
+  aspect-ratio: 1.586;
+  border-radius: 8px;
+  padding: 8px;
+  border: 1px solid var(--rule-strong);
+  box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.7);
+}
+.rfid-tapped.rfid-card-ok { background: linear-gradient(135deg, #3a3014, #1a160a); }
+.rfid-tapped.rfid-card-bad { background: linear-gradient(135deg, #2e3036, #16171a); }
+/* The remotes: a small dashboard in a browser window, and the phone app */
+.rfid-remote {
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color 0.25s;
+}
+.rfid-remote-active {
+  border-color: color-mix(in srgb, var(--rfid-ok) 70%, var(--rule-strong));
+}
+.rfid-remote-web,
+.rfid-remote-mobile { border-radius: 0; }
+.rfid-remote-phone {
+  position: relative;
+  border-radius: 0;
+  padding-top: 14px;
+  border-width: 2px;
+  border-color: var(--rfid-edge);
+}
+.rfid-remote-notch {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 32%;
+  height: 4px;
+  background: var(--rfid-edge);
+  transform: translateX(-50%);
+}
+.rfid-remote-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--background) 55%, var(--surface));
+}
+.rfid-remote-dots { display: flex; gap: 4px; }
+.rfid-remote-dots span { width: 5px; height: 5px; background: color-mix(in srgb, var(--accent) 65%, transparent); }
+.rfid-remote-url {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 2px 6px;
+  border: 1px solid var(--rule);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 9px;
+  color: var(--color-slate-400, #94a3b8);
+  text-align: center;
+}
+.rfid-remote-body { padding: 12px 14px 14px; }
+.rfid-remote-btn {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 0;
+  border: 1px solid color-mix(in srgb, var(--rfid-ok) 80%, transparent);
+  font-size: 11px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--rfid-ok) 14%, transparent);
+  color: var(--rfid-ok);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s;
+}
+.rfid-remote-btn:hover:not(:disabled) {
+  background: var(--rfid-ok);
+  color: #04130a;
+}
+.rfid-remote-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.rfid-remote-btn.rfid-remote-btn-lock {
+  background: transparent;
+  color: var(--foreground);
+  border: 1px solid var(--rule-strong);
+}
+.rfid-remote-btn.rfid-remote-btn-lock:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.rfid-float-shell {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  box-shadow: 0 28px 60px -16px rgb(0 0 0 / 0.85), 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent);
+  animation: rfid-float-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.rfid-float-bare {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  background: transparent;
+  animation: rfid-float-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes rfid-float-in {
+  from { opacity: 0; translate: 0 12px; }
+}
+/* Realistic smartphone hardware shell for the Mobile App remote */
+.rfid-phone-device {
+  position: relative;
+  padding: 8px;
+  border-radius: 34px;
+  background: linear-gradient(160deg, #2b2b32, #121216 55%, #1d1d22);
+  border: 1.5px solid #3f3f48;
+  box-shadow:
+    0 22px 44px -14px rgb(0 0 0 / 0.8),
+    inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+.rfid-phone-screen {
+  border-radius: 26px;
+  overflow: hidden;
+  min-height: 410px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 92%, black), var(--background));
+  border: 1px solid color-mix(in srgb, var(--rule-strong) 70%, black);
+}
+.rfid-phone-island {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 66px;
+  height: 16px;
+  border-radius: 999px;
+  background: #060608;
+  border: 1px solid rgb(255 255 255 / 0.06);
+  transform: translateX(-50%);
+}
+.rfid-phone-btn-l1,
+.rfid-phone-btn-l2,
+.rfid-phone-btn-r {
+  position: absolute;
+  width: 3px;
+  background: #3f3f48;
+  border-radius: 2px;
+}
+.rfid-phone-btn-l1 { left: -3px; top: 82px; height: 24px; }
+.rfid-phone-btn-l2 { left: -3px; top: 116px; height: 34px; }
+.rfid-phone-btn-r { right: -3px; top: 102px; height: 42px; }
+/* Sweeping QR viewfinder scan line */
+.wifi-scan-line {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 14px;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  z-index: 2;
+  pointer-events: none;
+  animation: wifi-scan 1.8s ease-in-out infinite alternate;
+}
+@keyframes wifi-scan {
+  from { transform: translateY(0); }
+  to { transform: translateY(112px); }
+}
+/* Emergency: a row of doors that all release together */
+.rfid-door.rfid-door-sm { width: 78px; height: 190px; border-width: 4px; border-bottom: 0; }
+@media (min-width: 640px) { .rfid-door.rfid-door-sm { width: 96px; height: 220px; } }
+.rfid-door-sm .rfid-door-leaf { transition-delay: calc(var(--d, 0) * 0.12s); }
+.rfid-door-sm .rfid-handle { right: 8px; width: 14px; }
+.rfid-door-sm .rfid-lock { right: -4px; }
+.rfid-door-name { position: relative; z-index: 1; margin: 0 0 14px; padding-top: 6px; }
+.rfid-alarm {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--rfid-bad) 30%, var(--rfid-edge));
+}
+[data-emergency] .rfid-alarm { background: var(--rfid-bad); box-shadow: 0 0 14px var(--rfid-bad); }
+.rfid-wall-emergency[data-emergency] {
+  box-shadow: inset 0 0 60px -20px color-mix(in srgb, var(--rfid-bad) 45%, transparent);
+}
+.rfid-estop {
+  padding: 16px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.rfid-estop-housing {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 104px;
+  height: 104px;
+  border-radius: 12px;
+  background: repeating-linear-gradient(45deg, #e5b81f 0 8px, #1a1a1a 8px 16px);
+}
+.rfid-estop-btn {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 40% 35%, #f87171, #b91c1c 70%);
+  border: 3px solid #450a0a;
+  color: #fff;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: 0 6px 0 #450a0a;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.rfid-estop-btn:not(:disabled):active { transform: translateY(4px); box-shadow: 0 2px 0 #450a0a; }
+.rfid-estop-btn:disabled { cursor: not-allowed; }
+/* A clear flip cover over the button */
+.rfid-estop-cover {
+  position: absolute;
+  inset: 6px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.14);
+  border: 1px solid rgb(255 255 255 / 0.35);
+  transform-origin: top center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s;
+}
+.rfid-estop-cover-up { transform: perspective(300px) rotateX(75deg); opacity: 0.5; pointer-events: none; }
+/* The roomier remotes shown as features of their own on the project page */
+.rfid-remote-lg .rfid-remote-body { padding: 14px 16px 16px; }
+.rfid-remote-lg.rfid-remote-phone { border-radius: 0; padding-top: 22px; min-height: 330px; }
+.rfid-remote-lg .rfid-remote-notch { top: 8px; height: 8px; }
+.rfid-remote-lg .rfid-remote-url { font-size: 10px; }
+.rfid-phone-dial {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%), var(--rfid-body);
+  color: var(--accent);
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s, opacity 0.2s;
+}
+.rfid-phone-dial:hover:not(:disabled) { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 12%, transparent); }
+.rfid-phone-dial:disabled { opacity: 0.4; cursor: not-allowed; }
+.rfid-phone-dial.rfid-phone-dial-open {
+  color: var(--rfid-ok);
+  border-color: var(--rfid-ok);
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--rfid-ok) 22%, transparent), transparent 70%), var(--rfid-body);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--rfid-ok) 14%, transparent);
+}
+/* A remote command arriving at the reader from the network */
+.rfid-signal {
+  position: absolute;
+  inset: -6px;
+  border-radius: 18px;
+  border: 2px solid var(--rfid-ok);
+  opacity: 0;
+  pointer-events: none;
+}
+.rfid-log-row { animation: rfid-log-in 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes rfid-log-in {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rfid-tapped { animation: rfid-tap 3.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  [data-phase="reading"] .rfid-wave,
+  [data-drag="over"] .rfid-wave { animation: rfid-wave 0.9s ease-out infinite; }
+  [data-phase="reading"] .rfid-wave:nth-child(2),
+  [data-drag="over"] .rfid-wave:nth-child(2) { animation-delay: 0.3s; }
+  [data-phase="reading"] .rfid-wave:nth-child(3),
+  [data-drag="over"] .rfid-wave:nth-child(3) { animation-delay: 0.6s; }
+  [data-phase="idle"] .rfid-wave:first-child { animation: rfid-wave 2.8s ease-out infinite; }
+  [data-phase="denied"] .rfid-reader { animation: rfid-shake 0.4s ease-in-out; }
+  .rfid-signal { animation: rfid-signal 1.2s ease-out 2; }
+}
+@keyframes rfid-signal {
+  from { opacity: 0.9; transform: scale(0.96); }
+  to { opacity: 0; transform: scale(1.12); }
+}
+@keyframes rfid-wave {
+  from { opacity: 0.8; transform: scale(0.6); }
+  to { opacity: 0; transform: scale(1.5); }
+}
+@keyframes rfid-tap {
+  0% { opacity: 0; transform: translateY(140%) rotate(-8deg); }
+  20%, 78% { opacity: 1; transform: translateY(0) rotate(0); }
+  100% { opacity: 0; transform: translateY(140%) rotate(6deg); }
+}
+@keyframes rfid-shake {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* ---------- Cold storage room: a sensor unit beside an insulated door, a line that can leak ---------- */
+.cold-wall {
+  min-height: 360px;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 30%, rgb(125 211 252 / 0.08), transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 46px, color-mix(in srgb, var(--rule) 60%, transparent) 46px 47px),
+    var(--rfid-wall);
+}
+/* A red glow on the wall while the leak alarm sounds */
+.cold-wall[data-leak="alarm"] { box-shadow: inset 0 0 60px -20px color-mix(in srgb, var(--rfid-bad) 45%, transparent); }
+.cold-unit {
+  position: relative;
+  width: 132px;
+  padding: 12px 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--rfid-body), color-mix(in srgb, var(--rfid-body) 80%, black));
+  border: 1px solid var(--rfid-edge);
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+@media (min-width: 640px) { .cold-unit { width: 150px; } }
+.cold-unit-temp {
+  margin-top: 6px;
+  padding: 8px 6px;
+  border-radius: 4px;
+  background: #07141c;
+  border: 1px solid #000;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: #8fd8ff;
+  text-shadow: 0 0 8px rgb(143 216 255 / 0.5);
+}
+[data-warm] .cold-unit-temp { color: #f5d77a; text-shadow: 0 0 8px rgb(245 215 122 / 0.5); }
+[data-leak="alarm"] .cold-unit-temp { background: #1d0c0c; color: #ffb4b4; text-shadow: 0 0 8px rgb(255 140 140 / 0.5); }
+.cold-unit-status { margin-top: 6px; text-align: center; color: var(--rfid-ok); }
+[data-warm] .cold-unit-status { color: var(--accent); }
+[data-leak="alarm"] .cold-unit-status { color: var(--rfid-bad); }
+/* Readings going out over the network */
+.cold-unit-signal {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  opacity: 0;
+}
+.cold-beacon {
+  width: 26px;
+  height: 14px;
+  border-radius: 14px 14px 3px 3px;
+  background: color-mix(in srgb, var(--rfid-bad) 30%, var(--rfid-edge));
+  border: 1px solid var(--rfid-edge);
+}
+[data-leak="alarm"] .cold-beacon { background: var(--rfid-bad); box-shadow: 0 0 22px 4px var(--rfid-bad); }
+.cold-door-wrap { position: relative; flex-shrink: 0; }
+.cold-door {
+  position: relative;
+  width: 124px;
+  height: 270px;
+  border: 6px solid var(--rule-strong);
+  border-bottom: 0;
+  background: color-mix(in srgb, #0c2230 70%, black);
+  perspective: 600px;
+  overflow: visible;
+}
+@media (min-width: 640px) { .cold-door { width: 150px; height: 280px; } }
+.cold-door-leaf {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #5b636c, #8a939c 45%, #6b737c 70%, #545b63);
+  border: 1px solid #2a2f35;
+  transform-origin: left center;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.light .cold-door-leaf { background: linear-gradient(90deg, #9aa3ac, #c9d0d6 45%, #aab2ba 70%, #949ca4); }
+[data-door="open"] .cold-door-leaf { transform: rotateY(-34deg); }
+.cold-door-handle {
+  position: absolute;
+  right: 12px;
+  top: 38%;
+  width: 6px;
+  height: 56px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.cold-door-frost {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 30%;
+  background: linear-gradient(0deg, rgb(255 255 255 / 0.22), transparent);
+}
+.cold-mist {
+  position: absolute;
+  left: 10%;
+  bottom: 0;
+  width: 120%;
+  height: 40%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 30% 70%, rgb(200 235 255 / 0.35), transparent 65%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+.cold-pipe {
+  position: absolute;
+  top: -30px;
+  left: 42%;
+  right: -260px;
+  height: 9px;
+  border-radius: 5px 0 0 5px;
+  background: linear-gradient(180deg, #9aa3ac, #5b636c);
+  border: 1px solid #2a2f35;
+}
+.cold-pipe-joint {
+  position: absolute;
+  left: -2px;
+  top: -4px;
+  width: 16px;
+  height: 17px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #b0b8c0, #6b737c);
+  border: 1px solid #2a2f35;
+}
+.cold-drip {
+  position: absolute;
+  z-index: 2;
+  top: -18px;
+  left: calc(42% + 4px);
+  width: 6px;
+  height: 9px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: #7cc8f0;
+  opacity: 0;
+}
+.cold-puddle {
+  position: absolute;
+  z-index: 2;
+  bottom: 7px;
+  left: calc(42% + 7px);
+  width: 90px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(124 200 240 / 0.7), rgb(124 200 240 / 0.15) 70%, transparent);
+  transform: translateX(-50%) scaleX(1);
+}
+.cold-floor-sensor {
+  position: absolute;
+  z-index: 3;
+  bottom: 10px;
+  left: calc(42% + 44px);
+  width: 18px;
+  height: 8px;
+  border-radius: 3px 3px 0 0;
+  background: var(--rfid-body);
+  border: 1px solid var(--rfid-edge);
+  border-bottom: 0;
+}
+[data-leak="alarm"] .cold-floor-sensor { background: var(--rfid-bad); box-shadow: 0 0 12px var(--rfid-bad); }
+.cold-spark-line { stroke: var(--accent); stroke-width: 1.5; }
+.cold-spark-limit { stroke: var(--rule-strong); stroke-width: 0.6; stroke-dasharray: 2 2; }
+.cold-siren {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  color: var(--color-slate-400, #94a3b8);
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+.cold-siren.cold-siren-on { background: var(--rfid-bad); color: #fff; border-color: var(--rfid-bad); box-shadow: 0 0 0 6px color-mix(in srgb, var(--rfid-bad) 20%, transparent); }
+.rfid-remote-btn.cold-leak-btn { background: var(--rfid-bad); color: #fff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cold-unit-signal { animation: cold-signal 1s ease-out infinite; }
+  .cold-drip { animation: cold-drip 0.9s cubic-bezier(0.5, 0, 1, 1) infinite; }
+  .cold-drip:nth-child(4) { animation-delay: 0.3s; }
+  .cold-drip:nth-child(5) { animation-delay: 0.6s; }
+  .cold-puddle { animation: cold-puddle 2.4s ease-out both; }
+  .cold-mist { animation: cold-mist 3s ease-in-out infinite alternate; }
+  [data-leak="alarm"] .cold-beacon { animation: cold-flash 0.6s steps(2, jump-none) infinite; }
+  .cold-siren.cold-siren-on { animation: cold-flash 0.6s steps(2, jump-none) infinite; }
+}
+@keyframes cold-signal {
+  from { transform: scale(0.4); opacity: 0.8; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+@keyframes cold-drip {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(290px); opacity: 0; }
+}
+@keyframes cold-puddle {
+  from { transform: translateX(-50%) scaleX(0.1); opacity: 0; }
+  to { transform: translateX(-50%) scaleX(1); opacity: 1; }
+}
+@keyframes cold-mist {
+  from { transform: translateX(0); opacity: 0.6; }
+  to { transform: translateX(14px); opacity: 1; }
+}
+@keyframes cold-flash {
+  50% { opacity: 0.35; }
+}
+
+/* ---------- Solar monitor: panels under a sky the visitor moves from day to night ---------- */
+.solar-scene { border-radius: 0; }
+.solar-chart-day { stroke: var(--rule-strong); stroke-width: 1; stroke-dasharray: 2 2; }
+.solar-chart-area { fill: color-mix(in srgb, var(--accent) 30%, transparent); stroke: var(--accent); stroke-width: 1.5; }
+.solar-chart-load { stroke: var(--rfid-bad); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.75; }
+.solar-chart-now { stroke: var(--accent); stroke-width: 0.8; opacity: 0.7; }
+.solar-chart-dot { fill: var(--accent); }
+.solar-chart-label { fill: var(--color-slate-500, #64748b); font-family: var(--font-mono, ui-monospace, monospace); font-size: 8px; }
+.solar-range { accent-color: var(--accent); cursor: pointer; }
+.solar-chip {
+  padding: 5px 10px;
+  border-radius: 0;
+  border: 1px solid var(--rule-strong);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--color-slate-300, #cbd5e1);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.solar-chip:hover { border-color: var(--accent); }
+.solar-chip.solar-chip-on { background: var(--accent); border-color: var(--accent); color: #111; }
+.solar-flow { transition: opacity 0.4s; }
+@media (prefers-reduced-motion: no-preference) {
+  .solar-flow { animation: solar-flow 1s linear infinite; }
+  .solar-star { animation: solar-twinkle 2.5s ease-in-out infinite alternate; }
+  .solar-cloud { animation: solar-cloud 9s ease-in-out infinite alternate; }
+}
+@keyframes solar-flow { to { stroke-dashoffset: -20; } }
+@keyframes solar-twinkle { from { opacity: 0.35; } to { opacity: 1; } }
+@keyframes solar-cloud { from { transform: translateX(-8px); } to { transform: translateX(10px); } }

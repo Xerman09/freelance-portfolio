@@ -1,0 +1,2097 @@
+{
+  "projects": [
+    {
+      "id": "icpep-se-psu",
+      "title": "ICpEP.SE PSU-Urdaneta City Campus – Department Website",
+      "description": "A comprehensive department website for the Institute of Computer Engineers of the Philippines Student Edition (ICpEP.SE) at Pangasinan State University – Urdaneta City Campus. Built as a thesis capstone project, the site serves as the go-to information hub for students, faculty, and visitors — featuring news & announcements, seminar listings, faculty profiles, lab facilities, elective course guides (SNA & Embedded Systems), student project showcases, achievement highlights, and a notable alumni section.",
+      "image": "/icpep/hero_bg.png",
+      "link": "https://psuicpepse.org",
+      "github": null,
+      "tags": "PHP, MySQL, HTML, CSS, JavaScript, Bootstrap",
+      "category": "SYSTEM",
+      "featured": true,
+      "images": [
+        {
+          "id": "img-1",
+          "url": "/icpep/hero_bg.png",
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "img-2",
+          "url": "/icpep/computer_lab.png",
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "img-3",
+          "url": "/icpep/embedded_lab.png",
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "img-4",
+          "url": "/icpep/networking_lab.png",
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "img-5",
+          "url": "/icpep/student_project.png",
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "img-6",
+          "url": "/icpep/alumni.png",
+          "projectId": "icpep-se-psu"
+        }
+      ],
+      "modules": [
+        {
+          "id": "mod-1",
+          "title": "Home Page & Department Overview",
+          "description": "The landing page provides students, faculty, alumni, and visitors with complete information about department programs, faculty, and facilities with accessible academic resources. Features an overview of the CpE Department's mission, top-quality education focus, skilled instructors, and a preview of student projects and elective courses.",
+          "image": "/icpep/hero_bg.png",
+          "images": [
+            "/icpep/hero_bg.png",
+            "/icpep/student_project.png",
+            "/icpep/alumni.png"
+          ],
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "mod-2",
+          "title": "News & Announcements",
+          "description": "A central hub for sharing updates and important information. Highlights recent events like CpEyesta 2025, complete with visuals and short descriptions to keep the community engaged and informed. Includes event recaps, upcoming activities, and announcements that promote awareness and involvement across the organization.",
+          "image": null,
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "mod-3",
+          "title": "Seminars & Training",
+          "description": "A dedicated section providing students with a carefully selected list of expert talks, industry-led webinars, and technical seminars about emerging technologies. The platform provides access to schedules, registration links, and event details, enabling students to participate easily in professional growth opportunities that unite academic learning with industrial trends.",
+          "image": null,
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "mod-4",
+          "title": "Facilities",
+          "description": "Showcases the Computer Engineering laboratories designed to equip students with hands-on experience. Features the Computer Lab, Embedded Systems Lab, and Networking Lab — all learning spaces where students build a strong foundation in engineering principles, creating a dynamic educational environment that prepares them for professional engineering challenges.",
+          "image": "/icpep/computer_lab.png",
+          "images": [
+            "/icpep/computer_lab.png",
+            "/icpep/embedded_lab.png",
+            "/icpep/networking_lab.png"
+          ],
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "mod-5",
+          "title": "Faculty Directory",
+          "description": "Detailed profiles of respected faculty members, showcasing their academic track record and professional accomplishments. Each profile includes complete credential information allowing students to search for and contact their instructors. Highlights the faculty's expertise and dedication, reflecting the department's commitment to excellence.",
+          "image": null,
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "mod-6",
+          "title": "SNA Elective Course Guide",
+          "description": "A clear guide on the System Network and Administration (SNA) program covering three courses — SNA 1, SNA 2, and SNA 3 — that build skills in system administration, network setup, and IT security. Includes details on hands-on lab activities, real-world case studies, certifications, and related career pathways.",
+          "image": "/icpep/networking_lab.png",
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "mod-7",
+          "title": "Embedded Systems Elective Guide",
+          "description": "Comprehensive guidance on the Embedded Systems curriculum through three essential classes — Embedded Systems 1, 2, and 3 — offering knowledge development in microcontrollers, real-time computing, and hardware-software integration. Provides complete details on learning progress, certifications, and related work applications.",
+          "image": "/icpep/embedded_lab.png",
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "mod-8",
+          "title": "Student Projects Showcase",
+          "description": "Showcases the creativity and technical skills of Computer Engineering students through various hardware and software projects that solve practical problems. Highlights the department's emphasis on hands-on learning and creative thinking, providing industry professionals a platform to discover talented students and their impressive work.",
+          "image": "/icpep/student_project.png",
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "mod-9",
+          "title": "Student Achievements",
+          "description": "Displays academic accomplishments, competition wins, and contributions across the department. Makes visible the dedication and talent of CpE students through research presentations, prestigious certifications, and competition awards — inspiring current and future students to pursue excellence in technology.",
+          "image": null,
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "mod-10",
+          "title": "Notable Alumni",
+          "description": "Profiles alumni who have achieved great things in their careers, sharing success stories and the impact they've made in their respective fields. These stories inspire current and future students by demonstrating how the department's education helped them reach their goals, reflecting the institution's dedication to preparing graduates for successful engineering careers.",
+          "image": "/icpep/alumni.png",
+          "projectId": "icpep-se-psu"
+        }
+      ],
+      "techStack": [
+        {
+          "id": "ts-1",
+          "name": "PHP",
+          "iconUrl": null,
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "ts-2",
+          "name": "MySQL",
+          "iconUrl": null,
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "ts-3",
+          "name": "HTML5",
+          "iconUrl": null,
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "ts-4",
+          "name": "CSS3",
+          "iconUrl": null,
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "ts-5",
+          "name": "JavaScript",
+          "iconUrl": null,
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "ts-6",
+          "name": "Bootstrap",
+          "iconUrl": null,
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "ts-7",
+          "name": "jQuery",
+          "iconUrl": null,
+          "projectId": "icpep-se-psu"
+        },
+        {
+          "id": "ts-8",
+          "name": "cPanel",
+          "iconUrl": null,
+          "projectId": "icpep-se-psu"
+        }
+      ]
+    },
+    {
+      "id": "dm3-system",
+      "title": "DM3 System Landing Page",
+      "description": "The public-facing marketing website and product tour for the DM3 System. Designed to showcase the platform's comprehensive features with a premium aesthetic, responsive grid layouts, and engaging visual carousels, providing a highly immersive introduction to the software.",
+      "image": "/dm3/hero-slide-1.png",
+      "link": "https://dm3system.com/",
+      "github": null,
+      "tags": "HTML, CSS, JavaScript, PHP",
+      "category": "LANDING",
+      "featured": true,
+      "images": [
+        {
+          "id": "dm3-img-1",
+          "url": "/dm3/hero-slide-1.png",
+          "projectId": "dm3-system"
+        },
+        {
+          "id": "dm3-img-2",
+          "url": "/dm3/hero-slide-2.png",
+          "projectId": "dm3-system"
+        },
+        {
+          "id": "dm3-img-3",
+          "url": "/dm3/hero-slide-3.png",
+          "projectId": "dm3-system"
+        },
+        {
+          "id": "dm3-img-4",
+          "url": "/dm3/hero-slide-4.png",
+          "projectId": "dm3-system"
+        },
+        {
+          "id": "dm3-img-5",
+          "url": "/dm3/about_1.jpg",
+          "projectId": "dm3-system"
+        },
+        {
+          "id": "dm3-img-6",
+          "url": "/dm3/features-1.png",
+          "projectId": "dm3-system"
+        },
+        {
+          "id": "dm3-img-7",
+          "url": "/dm3/lintech-logo.png",
+          "projectId": "dm3-system"
+        }
+      ],
+      "modules": [
+        {
+          "id": "dm3-mod-1",
+          "title": "Immersive Hero Carousel",
+          "description": "A dynamic full-screen hero carousel featuring animated crossfades, gradient overlays, and floating badges that highlight key selling points right away.",
+          "image": "/dm3/hero-slide-1.png",
+          "projectId": "dm3-system"
+        },
+        {
+          "id": "dm3-mod-2",
+          "title": "Interactive Product Tour",
+          "description": "A step-by-step visual breakdown showcasing the 'Customized Smart Forms' feature, guiding visitors through the upload, map, and auto-fill process.",
+          "image": "/dm3/hero-slide-4.png",
+          "projectId": "dm3-system"
+        },
+        {
+          "id": "dm3-mod-3",
+          "title": "Feature Highlights & FAQ",
+          "description": "A clean layout combining responsive grid cards for services and an accordion for FAQs, using customized iconography and hover-lift micro-animations.",
+          "image": "/dm3/features-1.png",
+          "projectId": "dm3-system"
+        },
+        {
+          "id": "dm3-mod-4",
+          "title": "Engaging About Us UI",
+          "description": "A sleek side-by-side informational section highlighting the platform's mission, using clean typography and high-quality vector illustrations.",
+          "image": "/dm3/about_1.jpg",
+          "projectId": "dm3-system"
+        },
+        {
+          "id": "dm3-mod-5",
+          "title": "Trusted by LINTECH",
+          "description": "The DM3 System is proudly utilized by LINTECH CORP INNOVATIONS to streamline their medical equipment and operations management.",
+          "image": "/dm3/lintech-logo.png",
+          "projectId": "dm3-system"
+        }
+      ],
+      "techStack": [
+        {
+          "id": "dm3-ts-1",
+          "name": "HTML5",
+          "iconUrl": null,
+          "projectId": "dm3-system"
+        },
+        {
+          "id": "dm3-ts-2",
+          "name": "CSS3",
+          "iconUrl": null,
+          "projectId": "dm3-system"
+        },
+        {
+          "id": "dm3-ts-3",
+          "name": "JavaScript",
+          "iconUrl": null,
+          "projectId": "dm3-system"
+        },
+        {
+          "id": "dm3-ts-4",
+          "name": "PHP",
+          "iconUrl": null,
+          "projectId": "dm3-system"
+        }
+      ],
+      "client": {
+        "name": "LINTECH CORP INNOVATIONS",
+        "location": "CHICAGOLAND, USA",
+        "phone": "847-748-9088",
+        "logo": "/dm3/lintech-logo.png"
+      }
+    },
+    {
+      "id": "dm3-app",
+      "title": "DM3 Durable Medical Equipment Management System",
+      "description": "A comprehensive healthcare and operational platform designed to streamline medical equipment management. It features robust tools for patient and doctor management, seamless delivery tracking, insurance claim processing, and intelligent SWO (Service Work Order) handling. The system also introduces customized smart forms for efficient, automated document generation.",
+      "image": null,
+      "link": null,
+      "github": null,
+      "tags": "Healthcare, Management, ERP",
+      "category": "SYSTEM",
+      "featured": true,
+      "images": [],
+      "modules": [
+        {
+          "id": "dm3-app-mod-1",
+          "title": "Patient Management",
+          "description": "Efficiently store, access, and manage patient records with secure and user-friendly tools.",
+          "image": null,
+          "projectId": "dm3-app"
+        },
+        {
+          "id": "dm3-app-mod-2",
+          "title": "Doctor Management",
+          "description": "Organize doctor profiles, schedules, and professional details for seamless coordination.",
+          "image": null,
+          "projectId": "dm3-app"
+        },
+        {
+          "id": "dm3-app-mod-3",
+          "title": "Delivery Management",
+          "description": "Track and manage medical equipment deliveries with real-time updates and notifications.",
+          "image": null,
+          "projectId": "dm3-app"
+        },
+        {
+          "id": "dm3-app-mod-4",
+          "title": "Insurance Management",
+          "description": "Monitor insurance claims and policies for patients with ease.",
+          "image": null,
+          "projectId": "dm3-app"
+        },
+        {
+          "id": "dm3-app-mod-5",
+          "title": "SWO Management",
+          "description": "Create, edit, and track Service Work Orders for streamlined operations and accountability.",
+          "image": null,
+          "projectId": "dm3-app"
+        },
+        {
+          "id": "dm3-app-mod-6",
+          "title": "Customized Smart Forms",
+          "description": "Upload any PDF form, map patient fields visually, and print auto-filled documents in seconds.",
+          "image": null,
+          "projectId": "dm3-app"
+        }
+      ],
+      "techStack": [
+        {
+          "id": "dm3-app-ts-1",
+          "name": "PHP",
+          "projectId": "dm3-app"
+        },
+        {
+          "id": "dm3-app-ts-2",
+          "name": "MySQL",
+          "projectId": "dm3-app"
+        },
+        {
+          "id": "dm3-app-ts-3",
+          "name": "HTML",
+          "projectId": "dm3-app"
+        },
+        {
+          "id": "dm3-app-ts-4",
+          "name": "CSS",
+          "projectId": "dm3-app"
+        },
+        {
+          "id": "dm3-app-ts-5",
+          "name": "JS",
+          "projectId": "dm3-app"
+        }
+      ],
+      "client": {
+        "name": "LINTECH CORP INNOVATIONS",
+        "location": "CHICAGOLAND, USA",
+        "phone": "847-748-9088",
+        "logo": "/dm3/lintech-logo.png"
+      }
+    },
+    {
+      "id": "home-health-system",
+      "title": "Home Health Portal",
+      "description": "A robust, comprehensive portal for managing home healthcare operations. The system includes an interactive dashboard for quick insights, personalized profile settings, rigorous tasks management for billable and non-billable items, secure in-app messaging, and streamlined patient admission processes.",
+      "image": "/images/home-health/dashboard.png",
+      "link": null,
+      "github": null,
+      "tags": "Healthcare, Portal, Management",
+      "category": "SYSTEM",
+      "featured": true,
+      "images": [],
+      "modules": [
+        {
+          "id": "hh-mod-1",
+          "title": "Dashboard",
+          "description": "An interactive dashboard providing quick insights into active patients, visits, episodes, and pending orders.",
+          "image": "/images/home-health/dashboard.png",
+          "projectId": "home-health-system"
+        },
+        {
+          "id": "hh-mod-2",
+          "title": "My Profile",
+          "description": "Manage personal information, preferences, and secure contact settings through a streamlined interface.",
+          "image": "/images/home-health/my-profile.png",
+          "projectId": "home-health-system"
+        },
+        {
+          "id": "hh-mod-3",
+          "title": "Tasks Management",
+          "description": "Efficiently track and manage discipline tasks, including billable and non-billable flags with advanced filtering.",
+          "image": "/images/home-health/task-management.png",
+          "projectId": "home-health-system"
+        },
+        {
+          "id": "hh-mod-4",
+          "title": "Messages",
+          "description": "Secure, integrated messaging system for communication between healthcare professionals and administration.",
+          "image": "/images/home-health/messages.png",
+          "projectId": "home-health-system"
+        },
+        {
+          "id": "hh-mod-5",
+          "title": "Add Patient",
+          "description": "Streamlined patient admission module featuring demographic, payer, and physician data collection.",
+          "image": "/images/home-health/add-patient.png",
+          "projectId": "home-health-system"
+        },
+        {
+          "id": "hh-mod-6",
+          "title": "Physician Management",
+          "description": "Comprehensive module for adding and managing physician records, including NPI verification, taxonomy codes, and PECOS status.",
+          "image": "/images/home-health/physician.png",
+          "projectId": "home-health-system"
+        },
+        {
+          "id": "hh-mod-7",
+          "title": "Episode Management",
+          "description": "Create and manage patient care episodes, assign care teams, set start of care dates, and manage associated physicians.",
+          "image": "/images/home-health/episode.png",
+          "projectId": "home-health-system"
+        },
+        {
+          "id": "hh-mod-8",
+          "title": "Communication Notes",
+          "description": "Integrated system for creating, sending, and tracking patient communication notes and status updates across the care team.",
+          "image": "/images/home-health/communication.png",
+          "projectId": "home-health-system"
+        },
+        {
+          "id": "hh-mod-9",
+          "title": "Incident Log",
+          "description": "Detailed incident reporting system to track patient incidents, notify physicians and family members, and record clinical diagnoses.",
+          "image": "/images/home-health/incident.png",
+          "projectId": "home-health-system"
+        },
+        {
+          "id": "hh-mod-10",
+          "title": "Infection Log",
+          "description": "Dedicated module for logging, tracking, and managing patient infections to ensure proper clinical oversight and compliance.",
+          "image": "/images/home-health/infection.png",
+          "projectId": "home-health-system"
+        }
+      ],
+      "techStack": [
+        {
+          "id": "hh-ts-1",
+          "name": "React",
+          "projectId": "home-health-system"
+        },
+        {
+          "id": "hh-ts-2",
+          "name": "Node.js",
+          "projectId": "home-health-system"
+        },
+        {
+          "id": "hh-ts-3",
+          "name": "PostgreSQL",
+          "projectId": "home-health-system"
+        }
+      ]
+    },
+    {
+      "id": "workshift-mobile",
+      "title": "WorkShift Mobile",
+      "description": "Enterprise cross-platform mobile workforce & shift attendance platform engineered for precision shift tracking, geofenced GPS clock-ins, biometric security, and streamlined workforce management.",
+      "image": "/images/workshift/02_home_dashboard.png",
+      "link": null,
+      "github": null,
+      "tags": "React Native, Expo SDK 52, TypeScript, PHP 8, MariaDB, GitHub Actions",
+      "category": "MOBILE",
+      "featured": true,
+      "images": [],
+      "modules": [
+        {
+          "id": "workshift-login",
+          "image": "/images/workshift/01_login_screen.png",
+          "title": "Secure Sign-In",
+          "description": "Branded authentication screen with multi-tenant account code, biometric authentication trigger, and silent session persistence.",
+          "projectId": "workshift-mobile"
+        },
+        {
+          "id": "workshift-home",
+          "image": "/images/workshift/02_home_dashboard.png",
+          "title": "Live Shift Attendance & Punch Clock",
+          "description": "Live punch clock dashboard with real-time worked hours timer, stateful action buttons (Time In, Break In, Break Out, Time Out), and today's chronological timestamps.",
+          "projectId": "workshift-mobile"
+        },
+        {
+          "id": "workshift-history",
+          "image": "/images/workshift/03_attendance_history.png",
+          "title": "Attendance History & Infinite Scroll",
+          "description": "Spacious 2-column shift history cards with contextual break badges and infinite-scroll pagination.",
+          "projectId": "workshift-mobile"
+        },
+        {
+          "id": "workshift-details",
+          "image": "/images/workshift/04_shift_expanded_details.png",
+          "title": "Shift Breakdown & Verified GPS",
+          "description": "Interactive card expansion displaying exact second-level timestamps, break tracking, and verified geofenced physical address.",
+          "projectId": "workshift-mobile"
+        },
+        {
+          "id": "workshift-profile",
+          "image": "/images/workshift/05_user_profile.png",
+          "title": "Employee Profile & Overview",
+          "description": "Employee profile overview with enterprise company badge, department, position, quick actions, and settings.",
+          "projectId": "workshift-mobile"
+        },
+        {
+          "id": "workshift-id",
+          "image": "/images/workshift/06_employee_id_modal.png",
+          "title": "Digital Employee ID Card",
+          "description": "Interactive Digital Employee ID Card featuring company affiliation, security badge, personal contact details, and workplace metadata.",
+          "projectId": "workshift-mobile"
+        },
+        {
+          "id": "workshift-leave",
+          "image": "/images/workshift/07_leave_requests.png",
+          "title": "Leave Requests & Management",
+          "description": "Clean leave request tracking and filing interface with dynamic status indicators.",
+          "projectId": "workshift-mobile"
+        }
+      ],
+      "techStack": [
+        {
+          "id": "ws-rn",
+          "name": "React Native",
+          "projectId": "workshift-mobile"
+        },
+        {
+          "id": "ws-expo",
+          "name": "Expo SDK 52",
+          "projectId": "workshift-mobile"
+        },
+        {
+          "id": "ws-ts",
+          "name": "TypeScript",
+          "projectId": "workshift-mobile"
+        },
+        {
+          "id": "ws-php",
+          "name": "PHP 8",
+          "projectId": "workshift-mobile"
+        },
+        {
+          "id": "ws-db",
+          "name": "MariaDB",
+          "projectId": "workshift-mobile"
+        },
+        {
+          "id": "ws-gha",
+          "name": "GitHub Actions",
+          "projectId": "workshift-mobile"
+        }
+      ],
+      "client": {
+        "name": "Lintech Innovation Corporation · USIntellix",
+        "location": "Currently deployed in production"
+      }
+    },
+    {
+      "id": "usintellix-patient-portal",
+      "title": "USIntellix Health — Patient Mobile Portal",
+      "description": "Cross-platform HIPAA-aligned Patient Mobile Portal built with React Native and Expo 54, connecting directly to the USIntellix Hospital Management System PHP/MySQL REST API for live EHR sync, biometric unlock, smart appointment booking, and Continuity of Care (CCD) health records—packaged into an optimized ~16 MB Android release APK.",
+      "image": "/images/usintellix-health/02_dashboard_home.png",
+      "link": null,
+      "github": null,
+      "tags": "React Native, Expo 54, HealthTech, PHP, MySQL, esbuild",
+      "category": "MOBILE",
+      "featured": true,
+      "images": [],
+      "modules": [
+        {
+          "id": "uh-login",
+          "image": "/images/usintellix-health/01_login_screen.png",
+          "title": "Authentication & Biometric Sign-In",
+          "description": "HIPAA-aligned portal sign-in with TLS-256 indicator, patient identifier & password login, fast biometric unlock (expo-local-authentication + expo-secure-store), 2FA, password recovery, and dynamic backend host configuration.",
+          "projectId": "usintellix-patient-portal"
+        },
+        {
+          "id": "uh-dashboard",
+          "image": "/images/usintellix-health/02_dashboard_home.png",
+          "title": "MyChart-Style Patient Dashboard",
+          "description": "Live EHR sync badge, MRN & identity header, Action Center task alerts, 6 quick-access tiles (Test Results, Visits & AVS, Statements, e-Check-In, Track Health, Family & Share), and a 13-item Services & Actions directory.",
+          "projectId": "usintellix-patient-portal"
+        },
+        {
+          "id": "uh-appointments",
+          "image": "/images/usintellix-health/03_appointments_list.png",
+          "title": "Appointments & Visit Management",
+          "description": "Tabbed view (My Visits & Book New) displaying upcoming scheduled consultations with specialist details, status badges, real-time slot selection, and one-tap reschedule/cancel actions.",
+          "projectId": "usintellix-patient-portal"
+        },
+        {
+          "id": "uh-ccd",
+          "image": "/images/usintellix-health/04_health_records_modal.png",
+          "title": "Continuity of Care Document (CCD) Modal",
+          "description": "Interactive clinical summary presenting patient demographics, Primary Care Provider, and a Medical Snapshot of active medications, visits, and blood type.",
+          "projectId": "usintellix-patient-portal"
+        },
+        {
+          "id": "uh-profile",
+          "image": "/images/usintellix-health/05_profile_settings.png",
+          "title": "Account, Privacy & Settings",
+          "description": "Patient identity card with MRN and active status, verified portal email, NPP digital signature controls, Setting & Privacy, and secure session logout.",
+          "projectId": "usintellix-patient-portal"
+        }
+      ],
+      "techStack": [
+        {
+          "id": "uh-rn",
+          "name": "React Native 0.81.5",
+          "projectId": "usintellix-patient-portal"
+        },
+        {
+          "id": "uh-expo",
+          "name": "Expo 54",
+          "projectId": "usintellix-patient-portal"
+        },
+        {
+          "id": "uh-react",
+          "name": "React 19.1",
+          "projectId": "usintellix-patient-portal"
+        },
+        {
+          "id": "uh-esbuild",
+          "name": "esbuild",
+          "projectId": "usintellix-patient-portal"
+        },
+        {
+          "id": "uh-php",
+          "name": "PHP REST API",
+          "projectId": "usintellix-patient-portal"
+        },
+        {
+          "id": "uh-mysql",
+          "name": "MySQL",
+          "projectId": "usintellix-patient-portal"
+        }
+      ],
+      "client": {
+        "name": "USIntellix",
+        "location": "USIntellix Hospital Management System"
+      }
+    },
+    {
+      "id": "drv-mobile",
+      "title": "DRV Mobile",
+      "description": "Full-stack medical & commercial delivery ecosystem combining a cross-platform React Native (Expo) Rider Application with a hardened PHP 8 / MySQL REST API & Enterprise Dispatch Backend — featuring turn-by-turn OSRM road routing, dual Proof of Delivery (photo + signature), barcode scanning, and Rider Pro gamification.",
+      "image": "/images/drv-mobile/02_dashboard.png",
+      "link": "https://drv.dm3system.com",
+      "github": null,
+      "tags": "React Native, Expo, PHP 8, MySQL, OSRM, CartoDB",
+      "category": "MOBILE",
+      "featured": true,
+      "images": [],
+      "modules": [
+        {
+          "id": "drv-01-login",
+          "image": "/images/drv-mobile/01_login.png",
+          "title": "Authentication & Multi-Tenant Sign-In",
+          "description": "Account-scoped multi-tenant login (Account No, Rider ID, Password), device remember toggle excluding passwords from storage, and 256-bit SSL gateway verification.",
+          "projectId": "drv-mobile"
+        },
+        {
+          "id": "drv-02-dashboard",
+          "image": "/images/drv-mobile/02_dashboard.png",
+          "title": "Executive Deliveries Dashboard",
+          "description": "Collapsible animated KPI summary cards (Assigned, Active, Delivered + live completion badge), header Rider Pro Capsule, instant search, status chips, and route-sequenced stop cards.",
+          "projectId": "drv-mobile"
+        },
+        {
+          "id": "drv-03-gamification",
+          "image": "/images/drv-mobile/03_rider_pro_hub.png",
+          "title": "Gamification: Rider Pro Hub",
+          "description": "6-tier courier progression (Rookie Courier to Elite Legend), XP progress bar, daily streak tracker, live Daily Quests, and a 6-badge Driver Badges trophy shelf.",
+          "projectId": "drv-mobile"
+        },
+        {
+          "id": "drv-04-history",
+          "image": "/images/drv-mobile/04_history_reports.png",
+          "title": "Delivery History & Audit Reports",
+          "description": "2x2 executive KPI grid (Total Records, Completed + rate pill, In Progress, Proof Captured), dynamic SQL timeframe filters, status segments, and full-text search.",
+          "projectId": "drv-mobile"
+        },
+        {
+          "id": "drv-05-pod-viewer",
+          "image": "/images/drv-mobile/05_pod_viewer_modal.png",
+          "title": "Proof of Delivery (POD) Inspector",
+          "description": "Bottom-sheet compliance audit modal displaying recipient contact & address, dispatch timestamps, captured digital customer signature, and high-resolution drop-off photo proof.",
+          "projectId": "drv-mobile"
+        },
+        {
+          "id": "drv-06-scanner",
+          "image": "/images/drv-mobile/06_barcode_scanner.png",
+          "title": "Barcode Scanner & Manual Lookup",
+          "description": "Camera-integrated barcode scanner with animated laser scan-line, web preview sample codes, and manual barcode entry wired directly to /api/scan_barcode.php.",
+          "projectId": "drv-mobile"
+        },
+        {
+          "id": "drv-07-map-light",
+          "image": "/images/drv-mobile/07_route_map.png",
+          "title": "Turn-by-Turn OSRM Route Map",
+          "description": "Real road-network driving geometry via OSRM, CartoDB Voyager cartography, numbered stop markers, and an interactive bottom-sheet stop carousel with one-tap navigation.",
+          "projectId": "drv-mobile"
+        },
+        {
+          "id": "drv-08-receiving",
+          "image": "/images/drv-mobile/08_receiving_pod_capture.png",
+          "title": "Receiving & POD Capture Workflow",
+          "description": "Two-step Proof of Delivery workflow: Camera/Gallery drop-off photo upload + embedded HTML5 Canvas digital signature pad, route/driver metadata, and automatic XP award trigger.",
+          "projectId": "drv-mobile"
+        },
+        {
+          "id": "drv-09-profile",
+          "image": "/images/drv-mobile/09_profile_settings.png",
+          "title": "Rider Profile & Account Hub",
+          "description": "Active session summary, inline Rider Pro Status card with quick link to the full hub, direct Delivery History & Reports entry point, and appearance controls.",
+          "projectId": "drv-mobile"
+        },
+        {
+          "id": "drv-10-theme",
+          "image": "/images/drv-mobile/10_profile_theme_engine.png",
+          "title": "Luxury Theme Engine & Telemetry",
+          "description": "Dual-mode Light/Dark switcher + 6 luxury color presets (Onyx, Sapphire, Emerald, Amethyst, Amber, Crimson) persisted via AsyncStorage, plus Rider ID and API Gateway status.",
+          "projectId": "drv-mobile"
+        },
+        {
+          "id": "drv-11-dark-dash",
+          "image": "/images/drv-mobile/11_dark_mode_dashboard.png",
+          "title": "Dark Obsidian Mode — Dashboard",
+          "description": "High-contrast Dark Obsidian semantic token palette with adaptive monochrome Onyx primary accents, crisp card elevation borders, and night-shift readability.",
+          "projectId": "drv-mobile"
+        },
+        {
+          "id": "drv-12-dark-map",
+          "image": "/images/drv-mobile/12_dark_mode_route_map.png",
+          "title": "Dark Obsidian Mode — OSRM Map",
+          "description": "CartoDB Dark Matter obsidian map tiles paired with a high-visibility glowing sky-blue OSRM driving polyline for low-glare evening dispatch navigation.",
+          "projectId": "drv-mobile"
+        }
+      ],
+      "techStack": [
+        {
+          "id": "drv-rn",
+          "name": "React Native 0.88",
+          "projectId": "drv-mobile"
+        },
+        {
+          "id": "drv-expo",
+          "name": "Expo ~58",
+          "projectId": "drv-mobile"
+        },
+        {
+          "id": "drv-php",
+          "name": "PHP 8",
+          "projectId": "drv-mobile"
+        },
+        {
+          "id": "drv-mysql",
+          "name": "MySQL",
+          "projectId": "drv-mobile"
+        },
+        {
+          "id": "drv-osrm",
+          "name": "OSRM Routing",
+          "projectId": "drv-mobile"
+        },
+        {
+          "id": "drv-carto",
+          "name": "CartoDB Tiles",
+          "projectId": "drv-mobile"
+        }
+      ],
+      "client": {
+        "name": "DM3 System · DRV Logistics",
+        "location": "drv.dm3system.com"
+      }
+    },
+    {
+      "id": "better-rosales",
+      "title": "BetterRosales.org",
+      "description": "Citizen-first, trilingual (EN / FIL / ILO) civic portal for the Municipality of Rosales, Pangasinan under BetterGov.ph — unifying municipal services, 37 barangays, FY 2026 budget disclosures (₱394.28M), 2023–2026 ordinances, live civic widgets, and Highlight-to-Report feedback.",
+      "image": "/images/better-rosales/01-home-desktop.png",
+      "link": "https://betterrosales.org",
+      "github": null,
+      "tags": "HTML5, CSS3, Vanilla ES6+, Leaflet.js, PWA, Playwright",
+      "category": "LANDING",
+      "featured": false,
+      "images": [
+        {
+          "id": "br-img-01",
+          "url": "/images/better-rosales/01-home-desktop.png",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-img-02",
+          "url": "/images/better-rosales/02-services-directory.png",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-img-03",
+          "url": "/images/better-rosales/03-services-certificates.png",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-img-04",
+          "url": "/images/better-rosales/04-service-detail-business-permit.png",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-img-05",
+          "url": "/images/better-rosales/05-government-directory.png",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-img-06",
+          "url": "/images/better-rosales/06-government-officials.png",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-img-07",
+          "url": "/images/better-rosales/07-statistics.png",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-img-08",
+          "url": "/images/better-rosales/08-legislative.png",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-img-09",
+          "url": "/images/better-rosales/09-ordinance-framework.png",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-img-10",
+          "url": "/images/better-rosales/10-resolution-framework.png",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-img-11",
+          "url": "/images/better-rosales/11-budget-transparency.png",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-img-12",
+          "url": "/images/better-rosales/12-news-announcements.png",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-img-13",
+          "url": "/images/better-rosales/13-contact-feedback.png",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-img-14",
+          "url": "/images/better-rosales/14-faq.png",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-img-15",
+          "url": "/images/better-rosales/15-sitemap.png",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-img-16",
+          "url": "/images/better-rosales/16-accessibility.png",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-img-17",
+          "url": "/images/better-rosales/17-privacy.png",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-img-18",
+          "url": "/images/better-rosales/18-terms.png",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-img-19",
+          "url": "/images/better-rosales/19-highlight-to-report-popover.png",
+          "projectId": "better-rosales"
+        }
+      ],
+      "modules": [
+        {
+          "id": "br-home",
+          "image": "/images/better-rosales/01-home-desktop.png",
+          "title": "Civic Home Portal & Live Widgets",
+          "description": "Live PHT clock, Open-Meteo Rosales weather, PHP/USD FX rate, Rosales Presidencia hero backdrop, Service Search, and quick access links.",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-services",
+          "image": "/images/better-rosales/02-services-directory.png",
+          "title": "Services & Civil Registry Directory",
+          "description": "Searchable municipal services catalog grouped by citizen category and life events, with step-by-step requirements, fees, and LGU Rosales Portal links.",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-government",
+          "image": "/images/better-rosales/05-government-directory.png",
+          "title": "Government & 37-Barangay Directory",
+          "description": "Executive Branch, filterable Sangguniang Bayan, 9 Executive Department Heads with custom office emblems, and all 37 Rosales barangays with A–Z quick-jump.",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-legislative",
+          "image": "/images/better-rosales/08-legislative.png",
+          "title": "Legislative & Budget Transparency",
+          "description": "Filterable archive of 2023–2026 Municipal Ordinances and Resolutions alongside FY 2026 (₱394.28M) vs FY 2020 (₱249.72M) budget disclosures.",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-highlight",
+          "image": "/images/better-rosales/19-highlight-to-report-popover.png",
+          "title": "Highlight-to-Report Feedback Workflow",
+          "description": "Site-wide text selection floating pill (Report Incorrect Info / Add Info) that infers the active section and autofills #feedback-form across pages.",
+          "projectId": "better-rosales"
+        }
+      ],
+      "techStack": [
+        {
+          "id": "br-html",
+          "name": "Semantic HTML5",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-css",
+          "name": "Modular CSS3",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-js",
+          "name": "Vanilla ES6+",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-leaflet",
+          "name": "Leaflet.js",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-pwa",
+          "name": "Service Worker PWA",
+          "projectId": "better-rosales"
+        },
+        {
+          "id": "br-pw",
+          "name": "Playwright E2E",
+          "projectId": "better-rosales"
+        }
+      ],
+      "client": {
+        "name": "BetterGov.ph — Municipality of Rosales",
+        "location": "Rosales, Pangasinan (Ongoing)"
+      }
+    },
+    {
+      "id": "worksync",
+      "title": "WorkSync",
+      "description": "Multi-tenant enterprise B2B SaaS workforce operations and shift attendance platform deployed for Lintech Corporation — unifying real-time geofenced clock-ins, atomic shift state transitions, department overtime rules, leave approvals, and executive attendance analytics across 14 modules.",
+      "image": "/images/worksync/02_shift_dashboard.png",
+      "link": null,
+      "github": null,
+      "tags": "PHP 8.x, MySQL, MariaDB, Vanilla ES6+, Leaflet.js, Tailwind CSS",
+      "category": "SYSTEM",
+      "featured": true,
+      "images": [
+        {
+          "id": "wsync-img-01",
+          "url": "/images/worksync/01_signin_screen.png",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-img-02",
+          "url": "/images/worksync/02_shift_dashboard.png",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-img-03",
+          "url": "/images/worksync/03_attendance_analytics.png",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-img-04",
+          "url": "/images/worksync/04_department_modal_rules.png",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-img-05",
+          "url": "/images/worksync/05_workforce_user_management.png",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-img-06",
+          "url": "/images/worksync/06_user_profile_schedule_modal.png",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-img-07",
+          "url": "/images/worksync/07_department_management_overview.png",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-img-08",
+          "url": "/images/worksync/08_leave_requests_portal.png",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-img-09",
+          "url": "/images/worksync/09_leave_approvals_management.png",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-img-10",
+          "url": "/images/worksync/10_today_attendance_report.png",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-img-11",
+          "url": "/images/worksync/11_employee_record_report.png",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-img-12",
+          "url": "/images/worksync/12_leave_analytics_report.png",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-img-13",
+          "url": "/images/worksync/13_companies_management.png",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-img-14",
+          "url": "/images/worksync/14_user_profile_security.png",
+          "projectId": "worksync"
+        }
+      ],
+      "modules": [
+        {
+          "id": "wsync-01",
+          "image": "/images/worksync/01_signin_screen.png",
+          "title": "Enterprise Authentication & Co-Branded Sign-In",
+          "description": "Dynamic multi-tenant company account routing (account code), partner co-branding banner, dual-mode theme toggle, and client-side credential validation.",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-02",
+          "image": "/images/worksync/02_shift_dashboard.png",
+          "title": "Real-Time Shift Attendance & Action Dashboard",
+          "description": "Server-synchronized digital clock (America/Chicago), live worked-time and break-duration KPI strip, geofence compliance pulse, and tactile Time In / Break In / Break Out / Time Out matrix.",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-03",
+          "image": "/images/worksync/03_attendance_analytics.png",
+          "title": "Historical Attendance Analytics & Reporting",
+          "description": "Date-range filtering by employee, department, and keyword, cumulative worked-hours aggregation, status classification, async pagination, and instant CSV export.",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-04",
+          "image": "/images/worksync/04_department_modal_rules.png",
+          "title": "Department Policy & Overtime Rules",
+          "description": "Modal configuration switching between General Info and Schedule & Overtime Rules with department code binding, maximum overtime caps, and flexible schedule flags.",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-05",
+          "image": "/images/worksync/05_workforce_user_management.png",
+          "title": "Workforce Directory & Geolocation Compliance",
+          "description": "Employee directory with role/department tags, 150m geofence radius verification indicators, global Enable/Stop All Location controls, and batch triggers.",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-06",
+          "image": "/images/worksync/06_user_profile_schedule_modal.png",
+          "title": "User Profile, Schedule & Geofence Configuration",
+          "description": "3-tab user modal covering User Information, Weekly Schedule, and Geolocation Area with interactive spatial boundary previews.",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-07",
+          "image": "/images/worksync/07_department_management_overview.png",
+          "title": "Department Management & Capacity Metrics",
+          "description": "Department KPI strip tracking total departments, assigned employees, schedule policies (Standard vs. Flexible), and overtime thresholds.",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-08",
+          "image": "/images/worksync/08_leave_requests_portal.png",
+          "title": "Employee Leave Request Submission Portal",
+          "description": "Self-service leave filing (Vacation, Sick, Emergency, Maternity/Paternity) with automatic day counting, reason notes, and reviewer audit trail.",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-09",
+          "image": "/images/worksync/09_leave_approvals_management.png",
+          "title": "Administrative Leave Approvals Dashboard",
+          "description": "Executive review center with workload KPIs, tabbed status workflows, multi-criteria filters, and one-click approval/rejection with reviewer notes.",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-10",
+          "image": "/images/worksync/10_today_attendance_report.png",
+          "title": "Today's Live Attendance Monitoring Report",
+          "description": "Real-time floor monitoring showing active punch-ins, total and average worked hours, live punch timeline logs, and CSV/print export.",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-11",
+          "image": "/images/worksync/11_employee_record_report.png",
+          "title": "Employee Record Report & Timesheet Audit Trail",
+          "description": "Chronological employment shift history with granular shift durations, overtime hours, and break deductions for payroll compliance.",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-12",
+          "image": "/images/worksync/12_leave_analytics_report.png",
+          "title": "Leave Utilization & Department Analytics",
+          "description": "Organization-wide absence pattern analytics with quick date presets (This Month, Last Quarter, This Year, All Time) across departments.",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-13",
+          "image": "/images/worksync/13_companies_management.png",
+          "title": "Enterprise Companies & Multi-Branch Accounts",
+          "description": "Multi-tenant organizational registry managing account IDs, branch contact metadata, physical addresses, and tenant status.",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-14",
+          "image": "/images/worksync/14_user_profile_security.png",
+          "title": "User Profile & Security Configuration",
+          "description": "Profile avatar management, Bcrypt password update utility with current credential verification, and persisted user theme preferences.",
+          "projectId": "worksync"
+        }
+      ],
+      "techStack": [
+        {
+          "id": "wsync-php",
+          "name": "PHP 8.x",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-mysql",
+          "name": "MySQL / MariaDB",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-js",
+          "name": "Vanilla ES6+",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-tw",
+          "name": "Tailwind CSS",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-leaflet",
+          "name": "Leaflet.js",
+          "projectId": "worksync"
+        },
+        {
+          "id": "wsync-swal",
+          "name": "SweetAlert2",
+          "projectId": "worksync"
+        }
+      ],
+      "client": {
+        "name": "Lintech Corporation",
+        "location": "Enterprise B2B SaaS Deployment"
+      }
+    },
+    {
+      "id": "conference-room-kiosk",
+      "title": "Conference Room Kiosk Monitor",
+      "description": "Full-screen, real-time digital signage web application built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and Directus WebSockets → SSE for unattended conference room displays — featuring a 60-tick chronograph countdown dial, 8 AM–6 PM visual timeline, overlapping booking detection, tamper-resistant Admin Unlock, and offline resilience.",
+      "image": "/images/conference-kiosk/04-kiosk-occupied.png",
+      "link": null,
+      "github": null,
+      "tags": "Next.js 16, React 19, TypeScript, Tailwind CSS v4, Directus WebSockets, SSE",
+      "category": "SYSTEM",
+      "featured": true,
+      "images": [
+        {
+          "id": "ck-img-01",
+          "url": "/images/conference-kiosk/01-admin-login.png",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-img-02",
+          "url": "/images/conference-kiosk/02-room-selector.png",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-img-03",
+          "url": "/images/conference-kiosk/03-room-selector-search.png",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-img-04",
+          "url": "/images/conference-kiosk/04-kiosk-occupied.png",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-img-05",
+          "url": "/images/conference-kiosk/05-kiosk-overlapping-meetings.png",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-img-06",
+          "url": "/images/conference-kiosk/06-kiosk-vacant-upcoming.png",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-img-07",
+          "url": "/images/conference-kiosk/07-kiosk-vacant-all-day.png",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-img-08",
+          "url": "/images/conference-kiosk/08-admin-unlock-modal.png",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-img-09",
+          "url": "/images/conference-kiosk/09-kiosk-reconnecting-offline.png",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-img-10",
+          "url": "/images/conference-kiosk/10-kiosk-invalid-room.png",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-img-11",
+          "url": "/images/conference-kiosk/11-kiosk-mobile-responsive.png",
+          "projectId": "conference-room-kiosk"
+        }
+      ],
+      "modules": [
+        {
+          "id": "ck-01-auth",
+          "image": "/images/conference-kiosk/01-admin-login.png",
+          "title": "Database-Backed Admin Auth",
+          "description": "Email + password verification against Directus user collection (isAdmin = 1), bcryptjs + constant-time fallback, HMAC-SHA256 HttpOnly cookies via Web Crypto API, and Next.js 16 proxy.ts route protection.",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-02-picker",
+          "image": "/images/conference-kiosk/02-room-selector.png",
+          "title": "Room Provisioning Console",
+          "description": "Protected Room Picker (/kiosk/conference-room) with instant search by name or ID, admin identity badge, Sign Out, and default-on Lock admin session on launch control.",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-03-search",
+          "image": "/images/conference-kiosk/03-room-selector-search.png",
+          "title": "Live Room Search & Filtering",
+          "description": "Instant client-side filtering across multi-floor conference rooms by name or room ID for fast tablet provisioning.",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-04-occupied",
+          "image": "/images/conference-kiosk/04-kiosk-occupied.png",
+          "title": "Live Signage & Chronograph Countdown Dial",
+          "description": "Luminous OCCUPIED (rose) / VACANT (emerald) edge rails, 60-tick SVG chronograph ring switching H:MM to MM:SS under 1 hour, 8 AM–6 PM visual timeline, and Today's Schedule rail.",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-05-overlap",
+          "image": "/images/conference-kiosk/05-kiosk-overlapping-meetings.png",
+          "title": "Overlapping Bookings Detection",
+          "description": "Automatically detects concurrent active bookings in the same room, surfacing a +N overlapping booking badge and highlighting all active sessions simultaneously.",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-06-vacant-next",
+          "image": "/images/conference-kiosk/06-kiosk-vacant-upcoming.png",
+          "title": "Vacant State with Up Next Preview",
+          "description": "Emerald availability display showing an Up Next preview card, Open Window duration ring (1h 15m), and remaining scheduled sessions.",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-07-vacant-all",
+          "image": "/images/conference-kiosk/07-kiosk-vacant-all-day.png",
+          "title": "All-Day Open Schedule State",
+          "description": "Zero-booking state displaying All Day Open Window in the chronograph ring, live NOW marker on an open timeline, and clean empty schedule state.",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-08-unlock",
+          "image": "/images/conference-kiosk/08-admin-unlock-modal.png",
+          "title": "Tamper-Resistant Admin Unlock Modal",
+          "description": "Subtle bottom-right Admin lock button (plus Escape / Ctrl+Shift+L) opens a blurred re-authentication dialog over the live display before returning to the Room Picker.",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-09-offline",
+          "image": "/images/conference-kiosk/09-kiosk-reconnecting-offline.png",
+          "title": "Offline Resilience & Hardware Controls",
+          "description": "Preserves last known room & schedule data during network drops with an amber Reconnecting... pill, Screen Wake Lock recovery, and one-click Fullscreen mode.",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-10-invalid",
+          "image": "/images/conference-kiosk/10-kiosk-invalid-room.png",
+          "title": "Invalid Room ID Error Recovery",
+          "description": "Server-validated route parameter handling for malformed or nonexistent room IDs with a clean recovery path back to the Room Selector.",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-11-responsive",
+          "image": "/images/conference-kiosk/11-kiosk-mobile-responsive.png",
+          "title": "Responsive Portrait Tablet & Mobile View",
+          "description": "Fluid responsive layout scaling from 390 x 844 portrait tablets (with inline countdown inside the meeting card) up to 4K widescreen displays.",
+          "projectId": "conference-room-kiosk"
+        }
+      ],
+      "techStack": [
+        {
+          "id": "ck-next",
+          "name": "Next.js 16",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-react",
+          "name": "React 19",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-ts",
+          "name": "TypeScript",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-tw",
+          "name": "Tailwind CSS v4",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-ws",
+          "name": "Directus WebSockets",
+          "projectId": "conference-room-kiosk"
+        },
+        {
+          "id": "ck-sse",
+          "name": "Server-Sent Events",
+          "projectId": "conference-room-kiosk"
+        }
+      ],
+      "client": {
+        "name": "Vertex Technologies Corporation",
+        "location": "Unattended Conference Room Displays"
+      }
+    },
+    {
+      "id": "ipasada-web",
+      "title": "iPasada (iTrike) Web Portal",
+      "description": "Production-grade, multi-tenant Laravel 12 web operations portal and API backend for hyperlocal Philippine tricycle transit — powering Super Admins, strictly scoped TODA Presidents, and live public trip tracking with MySQL 8.4 SRID 4326 spatial geofencing, Redis FIFO queues, Laravel Reverb WebSockets, and Anthropic Claude AI document verification.",
+      "image": "/images/ipasada-web/05_admin_dashboard.png",
+      "link": null,
+      "github": null,
+      "tags": "Laravel 12, MySQL 8.4 Spatial, Redis 7, Laravel Reverb, Tailwind CSS 4, Alpine.js, Leaflet.js, Anthropic SDK",
+      "category": "SYSTEM",
+      "featured": true,
+      "images": [
+        {
+          "id": "ip-img-01",
+          "url": "/images/ipasada-web/01_login.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-02",
+          "url": "/images/ipasada-web/02_public_tracking.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-03",
+          "url": "/images/ipasada-web/03_public_toda_application.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-04",
+          "url": "/images/ipasada-web/04_public_toda_status.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-05",
+          "url": "/images/ipasada-web/05_admin_dashboard.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-06",
+          "url": "/images/ipasada-web/06_admin_todas.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-07",
+          "url": "/images/ipasada-web/07_admin_terminals.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-08",
+          "url": "/images/ipasada-web/08_admin_terminal_editor.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-09",
+          "url": "/images/ipasada-web/09_admin_toda_applications.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-10",
+          "url": "/images/ipasada-web/10_admin_toda_application_detail.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-11",
+          "url": "/images/ipasada-web/11_admin_drivers.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-12",
+          "url": "/images/ipasada-web/12_admin_driver_detail.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-13",
+          "url": "/images/ipasada-web/13_admin_passengers.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-14",
+          "url": "/images/ipasada-web/14_admin_passenger_detail.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-15",
+          "url": "/images/ipasada-web/15_admin_users.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-16",
+          "url": "/images/ipasada-web/16_admin_discounts.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-17",
+          "url": "/images/ipasada-web/17_admin_blacklist.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-18",
+          "url": "/images/ipasada-web/18_admin_rides.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-19",
+          "url": "/images/ipasada-web/19_admin_ride_detail.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-20",
+          "url": "/images/ipasada-web/20_admin_ratings.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-21",
+          "url": "/images/ipasada-web/21_admin_earnings.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-22",
+          "url": "/images/ipasada-web/22_admin_support.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-24",
+          "url": "/images/ipasada-web/24_admin_sos.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-25",
+          "url": "/images/ipasada-web/25_admin_config.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-26",
+          "url": "/images/ipasada-web/26_admin_audit.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-27",
+          "url": "/images/ipasada-web/27_admin_releases.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-28",
+          "url": "/images/ipasada-web/28_toda_dashboard.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-29",
+          "url": "/images/ipasada-web/29_toda_queue.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-30",
+          "url": "/images/ipasada-web/30_toda_vetting.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-31",
+          "url": "/images/ipasada-web/31_toda_fares.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-32",
+          "url": "/images/ipasada-web/32_toda_qr.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-33",
+          "url": "/images/ipasada-web/33_toda_qr_poster.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-34",
+          "url": "/images/ipasada-web/34_toda_wallet.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-35",
+          "url": "/images/ipasada-web/35_toda_rides.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-36",
+          "url": "/images/ipasada-web/36_toda_ratings.png",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-img-37",
+          "url": "/images/ipasada-web/37_toda_earnings.png",
+          "projectId": "ipasada-web"
+        }
+      ],
+      "modules": [
+        {
+          "id": "ip-mod-auth-public",
+          "image": "/images/ipasada-web/02_public_tracking.png",
+          "title": "Public Live Trip Tracker & TODA Onboarding",
+          "description": "Zero-login /track/{shareToken} safety tracker, self-service TODA application with Leaflet polygon drawing and encrypted document uploads, and rate-limited status lookup.",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-mod-admin-cmd",
+          "image": "/images/ipasada-web/05_admin_dashboard.png",
+          "title": "Super Admin Command Center & Compliance",
+          "description": "Real-time platform KPIs, TODA accreditation expiry alerts, driver & passenger audit queues, statutory 20% discount verification, and identity blacklisting.",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-mod-geofence",
+          "image": "/images/ipasada-web/08_admin_terminal_editor.png",
+          "title": "Interactive Terminal Geofence Editor",
+          "description": "Leaflet-powered spatial polygon editor persisting SRID 4326 geometries directly to MySQL 8.4 for strict terminal queue check-in validation.",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-mod-ai-triage",
+          "image": "/images/ipasada-web/10_admin_toda_application_detail.png",
+          "title": "AI-Assisted Document Verification",
+          "description": "Anthropic Message Batches API integration evaluating LGU accreditations and IDs with structured risk badges (Low, Check these, High) and 5-minute audited signed URLs.",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-mod-sos",
+          "image": "/images/ipasada-web/24_admin_sos.png",
+          "title": "Live SOS Command Center & Audit Trail",
+          "description": "Real-time emergency dispatch map powered by Leaflet and Laravel Reverb WebSockets, paired with an immutable forensic activity log and OTA Android release manager.",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-mod-toda",
+          "image": "/images/ipasada-web/29_toda_queue.png",
+          "title": "TODA President Operations Portal",
+          "description": "Hard-scoped to users.toda_id for live FIFO terminal queue monitoring, driver vetting, peak-hour fare setup, printable destination QR posters, wallet cash-ins, and earnings reports.",
+          "projectId": "ipasada-web"
+        }
+      ],
+      "techStack": [
+        {
+          "id": "ip-laravel",
+          "name": "Laravel 12",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-mysql",
+          "name": "MySQL 8.4 Spatial",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-redis",
+          "name": "Redis 7",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-reverb",
+          "name": "Laravel Reverb",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-tw",
+          "name": "Tailwind CSS 4",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-alpine",
+          "name": "Alpine.js",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-leaflet",
+          "name": "Leaflet.js",
+          "projectId": "ipasada-web"
+        },
+        {
+          "id": "ip-claude",
+          "name": "Anthropic SDK",
+          "projectId": "ipasada-web"
+        }
+      ],
+      "client": {
+        "name": "iPasada / Philippine TODA Operations",
+        "location": "Multi-Tenant Transit & Dispatch Platform"
+      }
+    },
+    {
+      "id": "rfid-access-control",
+      "title": "Access Control System using RFID",
+      "description": "An access control system that uses RFID cards to identify people and decide who is allowed in. The door can also be opened and closed remotely from a website and a mobile app, and every door can be opened at once in an emergency.",
+      "image": null,
+      "link": null,
+      "github": null,
+      "tags": "IoT, RFID, Access Control, Web, Mobile",
+      "category": "IOT",
+      "featured": true,
+      "images": [],
+      "modules": [
+        {
+          "id": "rfid-card-access",
+          "title": "RFID Card",
+          "description": "Tapping a registered RFID card on the reader unlocks the door; unregistered cards are refused.",
+          "projectId": "rfid-access-control"
+        },
+        {
+          "id": "rfid-web-control",
+          "title": "Remote access via website",
+          "description": "Open and close the door remotely from the website.",
+          "projectId": "rfid-access-control"
+        },
+        {
+          "id": "rfid-mobile-control",
+          "title": "Remote access via mobile phone",
+          "description": "Open and close the door remotely from the mobile app.",
+          "projectId": "rfid-access-control"
+        },
+        {
+          "id": "rfid-emergency-open",
+          "title": "Emergency open all doors",
+          "description": "In an emergency, every door can be opened at once.",
+          "projectId": "rfid-access-control"
+        }
+      ],
+      "techStack": []
+    },
+    {
+      "id": "cold-storage-monitoring",
+      "title": "Cold Storage Monitoring System",
+      "description": "A system for keeping watch over a cold storage room. You can check its temperature any time, from anywhere, and it sounds an alarm if there is a leak.",
+      "image": null,
+      "link": null,
+      "github": null,
+      "tags": "IoT, Temperature Monitoring, Leak Detection, Cold Storage",
+      "category": "IOT",
+      "featured": true,
+      "images": [],
+      "modules": [
+        {
+          "id": "cold-temp-monitoring",
+          "title": "Temperature monitoring, any time, anywhere",
+          "description": "Check the temperature of your cold storage at any time, from wherever you are.",
+          "projectId": "cold-storage-monitoring"
+        },
+        {
+          "id": "cold-leak-alarm",
+          "title": "Leak alarm",
+          "description": "Sounds an alarm when a leak is detected.",
+          "projectId": "cold-storage-monitoring"
+        }
+      ],
+      "techStack": []
+    },
+    {
+      "id": "solar-monitoring",
+      "title": "Solar Monitoring System",
+      "description": "A system for monitoring the energy harvested by solar panels, shown on a dashboard.",
+      "image": null,
+      "link": null,
+      "github": null,
+      "tags": "IoT, Solar, Energy Monitoring, Dashboard",
+      "category": "IOT",
+      "featured": true,
+      "images": [],
+      "modules": [
+        {
+          "id": "solar-harvest",
+          "title": "Solar harvest monitoring",
+          "description": "Monitor how much energy the solar panels harvest, on a dashboard.",
+          "projectId": "solar-monitoring"
+        }
+      ],
+      "techStack": []
+    },
+    {
+      "id": "nfc-wifi-card",
+      "title": "NFC & QR Smart Card (Wi-Fi & Calling Card)",
+      "description": "A programmable smart card with a printed QR code and an embedded NFC/RFID chip. Use it to connect guests to Wi-Fi automatically or as a digital calling card that saves contacts (.vcf) and opens your website via NFC tap or QR scan.",
+      "image": null,
+      "link": null,
+      "github": null,
+      "tags": "IoT, NFC, RFID, QR Code, Wi-Fi, Digital Calling Card",
+      "category": "IOT",
+      "featured": true,
+      "images": [],
+      "modules": [
+        {
+          "id": "nfc-wifi-tap",
+          "title": "NFC tap-to-connect Wi-Fi",
+          "description": "Tap the smart card against an NFC-enabled smartphone to read the embedded Wi-Fi credentials and join the network instantly.",
+          "projectId": "nfc-wifi-card"
+        },
+        {
+          "id": "nfc-calling-card",
+          "title": "Digital Calling Card (vCard & Website)",
+          "description": "Tap via NFC or scan the QR code to open a digital profile, save contact details (.vcf), visit your website, call, or email.",
+          "projectId": "nfc-wifi-card"
+        },
+        {
+          "id": "nfc-wifi-qr",
+          "title": "Printed QR code fallback",
+          "description": "Point any smartphone camera at the QR code printed on the card to connect or open the profile even on devices without NFC.",
+          "projectId": "nfc-wifi-card"
+        }
+      ],
+      "techStack": []
+    }
+  ],
+  "skills": [
+    {
+      "id": "1",
+      "name": "React",
+      "category": "WEB",
+      "level": 90
+    },
+    {
+      "id": "2",
+      "name": "Next.js",
+      "category": "WEB",
+      "level": 85
+    },
+    {
+      "id": "3",
+      "name": "Render",
+      "category": "CLOUD",
+      "level": 80
+    }
+  ],
+  "certificates": [
+    {
+      "id": "csc-prof",
+      "title": "Civil Service Examination - Professional Level",
+      "issuer": "Civil Service Commission (CSC)",
+      "date": null,
+      "image": null,
+      "link": null
+    },
+    {
+      "id": "pdg-membership",
+      "title": "Philippine Data Guardians - Professional Member",
+      "issuer": "Philippine Data Guardians",
+      "date": "2026",
+      "image": "/images/certification/pdg-membership-id.png",
+      "imageFit": "contain",
+      "link": null,
+      "description": "Professional member of Philippine Data Guardians, a community of practitioners in data privacy and data protection in the Philippines. Member ID PDG-2026-119.",
+      "skills": [
+        "Data Privacy",
+        "Data Protection"
+      ]
+    },
+    {
+      "id": "google-ux-design",
+      "title": "Google UX Design Professional Certificate",
+      "issuer": "Google",
+      "date": "Dec 25, 2023",
+      "image": "/images/certification/google-ux-design/main.png",
+      "link": "https://coursera.org/share/aefc21eaa2b43b84795cdb2a5f7f2368",
+      "description": "Those who earn the Google UX Design Professional Certificate have completed seven courses, developed by Google, that include hands-on, practice-based assessments and are designed to prepare them for introductory-level roles in UX design. They can complete the design process from beginning to end: empathizing with users, defining their pain points, coming up with ideas for design solutions, creating wireframes and prototypes, and testing designs to get feedback.",
+      "skills": [
+        "Interviewing Skills",
+        "Web Content Accessibility Guidelines",
+        "User Interface and User Experience (UI/UX) Design",
+        "Wireframing",
+        "Design Thinking",
+        "User Research",
+        "Usability Testing",
+        "User Experience Design",
+        "Web Presence",
+        "Information Architecture",
+        "Web Design",
+        "Responsive Web Design"
+      ],
+      "subCerts": [
+        {
+          "id": "ux-foundations",
+          "title": "Foundations of User Experience (UX) Design",
+          "date": "Dec 1, 2023",
+          "link": "https://coursera.org/share/f21f9e37703cd197549367781fad62ed",
+          "image": "/images/certification/google-ux-design/sub-course-1.png"
+        },
+        {
+          "id": "ux-2",
+          "title": "Start the UX Design Process: Empathize, Define, and Ideate",
+          "link": "https://coursera.org/share/5d550ae88d7bd5588160fa26c4fb4607",
+          "image": "/images/certification/google-ux-design/sub-course-2.png"
+        },
+        {
+          "id": "ux-3",
+          "title": "Build Wireframes and Low-Fidelity Prototypes",
+          "link": "https://coursera.org/share/cb05b928ec75a692f4b7e0be1858ba5d",
+          "image": "/images/certification/google-ux-design/sub-course-3.png"
+        },
+        {
+          "id": "ux-4",
+          "title": "Conduct UX Research and Test Early Concepts",
+          "link": "https://coursera.org/share/c44029cc3b5d94346697752e2120a816",
+          "image": "/images/certification/google-ux-design/sub-course-4.png"
+        },
+        {
+          "id": "ux-5",
+          "title": "Create High-Fidelity Designs and Prototypes in Figma",
+          "link": "https://coursera.org/share/211e5529edf240d5dbcae29e4ec45ddd",
+          "image": "/images/certification/google-ux-design/sub-course-5.png"
+        },
+        {
+          "id": "ux-6",
+          "title": "Build Dynamic User Interfaces (UI) for Websites",
+          "link": "https://coursera.org/share/4e8fcb18e8250d3d81bc8bec13c65539",
+          "image": "/images/certification/google-ux-design/sub-course-6.png"
+        },
+        {
+          "id": "ux-7",
+          "title": "Design a User Experience for Social Good & Prepare for Jobs",
+          "link": "https://coursera.org/share/8f2d3103bf4aade72d8f2b8068ed5228",
+          "image": "/images/certification/google-ux-design/sub-course-7.png"
+        }
+      ]
+    },
+    {
+      "id": "google-data-analytics",
+      "title": "Google Data Analytics Professional Certificate",
+      "issuer": "Google",
+      "date": "Dec 9, 2023",
+      "image": "/images/certification/google-data-analystics/main.png",
+      "link": "https://coursera.org/share/499544bf92775b127fbd0c40d969ec4d",
+      "description": "Those who earn the Google Data Analytics Professional Certificate have completed eight courses, developed by Google, that include hands-on, practice-based assessments and are designed to prepare them for introductory-level roles in Data Analytics. They are competent in tools and platforms including spreadsheets, SQL, Tableau, and R. They know how to prepare, process, analyze, and share data for thoughtful action.",
+      "skills": [
+        "Rmarkdown",
+        "Data Visualization",
+        "Interviewing Skills",
+        "LinkedIn",
+        "Interactive Data Visualization",
+        "Ggplot2",
+        "Data Validation",
+        "Data Cleansing",
+        "Stakeholder Communications",
+        "Data Ethics",
+        "Data Analysis",
+        "Sampling (Statistics)"
+      ],
+      "subCerts": [
+        {
+          "id": "da-foundations",
+          "image": "/images/certification/google-data-analystics/sub-course-1.png",
+          "title": "Foundations: Data, Data, Everywhere",
+          "date": "Nov 9, 2023",
+          "link": "https://coursera.org/share/8e917d695eff9046c9b2ff89df0436d1",
+          "description": "Taught by: Google Career Certificates"
+        },
+        {
+          "id": "da-ask-questions",
+          "image": "/images/certification/google-data-analystics/sub-course-2.png",
+          "title": "Ask Questions to Make Data-Driven Decisions",
+          "date": "Nov 11, 2023",
+          "link": "https://coursera.org/share/b2cee681ecc86c9113714db3aaf5d03d",
+          "description": "Taught by: Google Career Certificates"
+        },
+        {
+          "id": "da-prepare-data",
+          "image": "/images/certification/google-data-analystics/sub-course-3.png",
+          "title": "Prepare Data for Exploration",
+          "date": "Nov 13, 2023",
+          "link": "https://coursera.org/share/7bee088e617b3a1b2af35a12c15e963b",
+          "description": "Taught by: Google Career Certificates"
+        },
+        {
+          "id": "da-process-data",
+          "image": "/images/certification/google-data-analystics/sub-course-4.png",
+          "title": "Process Data from Dirty to Clean",
+          "date": "Dec 2, 2023",
+          "link": "https://coursera.org/share/311db27c3e420df0ed2e34e7fa92c9ea",
+          "description": "Taught by: Google Career Certificates"
+        },
+        {
+          "id": "da-analyze-data",
+          "image": "/images/certification/google-data-analystics/sub-course-5.png",
+          "title": "Analyze Data to Answer Questions",
+          "date": "Dec 5, 2023",
+          "link": "https://coursera.org/share/84921e2f4c227a081f0d3538c1390478",
+          "description": "Taught by: Google Career Certificates"
+        },
+        {
+          "id": "da-share-data",
+          "image": "/images/certification/google-data-analystics/sub-course-6.png",
+          "title": "Share Data Through the Art of Visualization",
+          "date": "Dec 8, 2023",
+          "link": "https://coursera.org/share/41e8b2f2cd36e728bdfbb98d2f34d513",
+          "description": "Taught by: Google Career Certificates"
+        },
+        {
+          "id": "da-r-programming",
+          "title": "Data Analysis with R Programming"
+        },
+        {
+          "id": "da-capstone",
+          "image": "/images/certification/google-data-analystics/sub-course-7.png",
+          "title": "Google Data Analytics Capstone: Complete a Case Study",
+          "date": "Dec 9, 2023",
+          "link": "https://coursera.org/share/8fece579a2d8c569d60031410821260e",
+          "description": "Taught by: Google Career Certificates"
+        }
+      ]
+    },
+    {
+      "id": "google-cybersecurity",
+      "title": "Google Cybersecurity Professional Certificate",
+      "issuer": "Google",
+      "date": "Nov 20, 2023",
+      "image": null,
+      "link": "https://coursera.org/share/13339960a040298a0c1e6ab42bff042a",
+      "description": "Those who earn the Google Cybersecurity Certificate have completed eight courses, developed by Google, that include hands-on, practice-based assessments and are designed to prepare them for entry-level roles in cybersecurity. They are competent in beginner-level Python, Linux, SQL, Security Information and Event Management (SIEM) tools, and Intrusion Detection Systems (IDS). They know how to identify common cybersecurity risks, threats, and vulnerabilities, as well as the techniques to mitigate them.",
+      "skills": [
+        "Security Awareness",
+        "Threat Modeling",
+        "Python Programming",
+        "Hardening",
+        "Cybersecurity",
+        "SQL",
+        "Incident Response",
+        "Intrusion Detection and Prevention",
+        "Vulnerability Management",
+        "Cyber Threat Intelligence",
+        "Bash (Scripting Language)",
+        "Web Presence"
+      ],
+      "subCerts": [
+        {
+          "id": "cs-foundations",
+          "title": "Foundations of Cybersecurity",
+          "date": "Nov 6, 2023",
+          "link": "https://coursera.org/share/353189a5dedcf417befd7af8a8d775a7",
+          "description": "Taught by: Google Career Certificates"
+        },
+        {
+          "id": "cs-manage-risks",
+          "title": "Play It Safe: Manage Security Risks",
+          "date": "Nov 6, 2023",
+          "link": "https://coursera.org/share/1b3a75448f8880d2919ffb90f038943e",
+          "description": "Taught by: Google Career Certificates"
+        },
+        {
+          "id": "cs-networks",
+          "title": "Connect and Protect: Networks and Network Security",
+          "date": "Nov 6, 2023",
+          "link": "https://coursera.org/share/a948461c57d63d4a03e2ac1a62277a1e",
+          "description": "Taught by: Google Career Certificates"
+        },
+        {
+          "id": "cs-linux-sql",
+          "title": "Tools of the Trade: Linux and SQL",
+          "date": "Nov 6, 2023",
+          "link": "https://coursera.org/share/93dcaea2d4a542e46252970d6e678cf2",
+          "description": "Taught by: Google Career Certificates"
+        },
+        {
+          "id": "cs-assets-threats",
+          "title": "Assets, Threats, and Vulnerabilities",
+          "date": "Nov 8, 2023",
+          "link": "https://coursera.org/share/2028cd6d31d63370b7903d996c93d16a",
+          "description": "Taught by: Google Career Certificates"
+        },
+        {
+          "id": "cs-detection",
+          "title": "Sound the Alarm: Detection and Response",
+          "date": "Nov 9, 2023",
+          "link": "https://coursera.org/share/20d79f56c40fc841e62edca7e5e793ed",
+          "description": "Taught by: Google Career Certificates"
+        },
+        {
+          "id": "cs-python",
+          "title": "Automate Cybersecurity Tasks with Python",
+          "date": "Nov 20, 2023",
+          "link": "https://coursera.org/share/ca80bf2844b183f1161be8373d0a8992",
+          "description": "Taught by: Google Career Certificates"
+        },
+        {
+          "id": "cs-prepare-jobs",
+          "title": "Put It to Work: Prepare for Cybersecurity Jobs",
+          "date": "Nov 20, 2023",
+          "link": "https://coursera.org/share/fbec0e7325345aad26df7fa7b58bb6bb",
+          "description": "Taught by: Google Career Certificates"
+        }
+      ]
+    }
+  ],
+  "seminars": [
+    {
+      "id": "dict-frontier-tech-ai-startups-2026",
+      "title": "Frontier Tech Trends: AI for Scalable Startups Webinar",
+      "organization": "DICT – ICT Industry Development Bureau (IIDB)",
+      "date": "Dec 17, 2026",
+      "description": "Venue: Online Webinar • Certificate of Attendance signed by Dir. Carmina C. Reyes (Trabahong Digital · Frontier Tech Trends)",
+      "image": "/images/seminar/dict-frontier-tech-ai-startups-cert.png",
+      "link": null
+    },
+    {
+      "id": "up-tmc-cloud-ai-2026",
+      "title": "Accelerating Institutions' Digital Transformation with Cloud and AI",
+      "organization": "University of the Philippines – Technology Management Center (in partnership with Philippine Data Guardians)",
+      "date": "Nov 19, 2026",
+      "description": "Venue: Zoom • Certificate ID: PDG-2026-1bcac64c-29ad-4a61-84b1-9cf066cbef8e",
+      "image": "/images/seminar/up-tmc-cloud-ai-cert.png",
+      "link": "https://cert.philippinedataguardians.org/verify/PDG-2026-1bcac64c-29ad-4a61-84b1-9cf066cbef8e?token=4c6c6441e19043f50350da655693c081083fd1a12639411c5a1966a7bd0971a1"
+    },
+    {
+      "id": "ai-human-support",
+      "title": "AI: How the technology can be utilized responsibly and reliably as Human support",
+      "organization": "DICT Regions IV-A and IV-B",
+      "date": "Oct 13, 2023",
+      "description": "Venue: Zoom",
+      "image": "/images/seminar/ai-dict-cert.png",
+      "link": null
+    }
+  ]
+}
